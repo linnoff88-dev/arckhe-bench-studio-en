@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # Bench Studio
 
@@ -36,7 +36,7 @@ units instead of disappearing into mystery credits.
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/bench-studio-en/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ## Why this exists
 
@@ -77,7 +77,7 @@ anything:
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [inemaimg](https://github.com/inematds/inemaimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | zero (your GPU) | a running local server |
 
 **Optional, but worth it**
 
@@ -91,7 +91,7 @@ anything:
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/inematds/bench-studio-en.git
+git clone https://github.com/linnoff88-dev/bench-studio-en.git
 cd bench-studio-en
 npm install
 ```
@@ -214,7 +214,7 @@ In rough order of what actually protects you:
 
 ## Tips that save you time and money
 
-**Start with the free routes.** Agnes (4 models) and inemaimg (2, on your own
+**Start with the free routes.** Agnes (4 models) and ARCKHÉimg (2, on your own
 GPU) cost nothing. In the Model catalog, the **No cost** switch turns exactly
 that group on. Use them to find the prompt that works, then spend on the model
 that renders it best.
@@ -288,7 +288,7 @@ flowchart LR
     API --> Quote["Quote and pricing engine"]
 
     Prompt --> Router
-    Router --> Prov["fal Â· Kling Â· Agnes Â· kie Â· inemaimg"]
+    Router --> Prov["fal Â· Kling Â· Agnes Â· kie Â· ARCKHÉimg"]
     Prov --> Mirror["Local media mirror"]
 
     API --> Projects["Website and PDF runner"]
@@ -575,4 +575,4 @@ Bench Studio Public is available under the [MIT License](LICENSE).
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto adaptado da comunidade ARCKHÉ TDS - Marca Arckhe

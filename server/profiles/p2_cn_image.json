@@ -42,7 +42,7 @@
       "Do not ask for flawless perfect skin if you want it to read as a real photograph"
     ],
     "negative_prompt_supported": false,
-    "bilingual_notes": "fal's model card states native text rendering in 14 languages, so non-Latin in-image text including Chinese is a supported capability rather than an afterthought. Prompt instructions themselves are conventionally written in English on fal and the published examples are English. No primary source verifies that writing the instruction in Chinese improves Chinese glyph fidelity, so the safe pattern is an English instruction containing the exact target-language string in quotes, plus a stated script (for example: the sign reads \"开业大吉\" in simplified Chinese characters).",
+    "bilingual_notes": "fal's model card states native text rendering in 14 languages, so non-Latin in-image text including Chinese is a supported capability rather than an afterthought. Prompt instructions themselves are conventionally written in English on fal and the published examples are English. No primary source verifies that writing the instruction in Chinese improves Chinese glyph fidelity, so the safe pattern is an English instruction containing the exact target-language string in quotes, plus a stated script (for example: the sign reads \"å¼€ä¸šå¤§å‰\" in simplified Chinese characters).",
     "reference_image_behavior": null,
     "reference_image_prompt_rules": [],
     "text_rendering_quality": "Strong for short in-image text and a documented headline feature (native text in 14 languages, dense structured layouts). Reliability depends entirely on prompting form: put the exact string inside quotation marks, state its placement and role (masthead, sticker, neon sign, label), and keep it short. Garbled text is the known failure mode and the documented fixes are quoting the exact string, shortening the copy, and specifying placement. Do not request many separate text elements in one pass if legibility matters.",
@@ -173,7 +173,7 @@
       "prompt_expansion is on by default and will silently rewrite a carefully engineered prompt; leave it on only for one-liners",
       "Negative prompt capped at 500 characters, prompt at 5000 characters",
       "Alibaba's own docs note the family works best in Simplified Chinese and English; other languages are rendered as glyphs more than understood as instructions",
-      "Photorealism and cinematic look are not its headline strength compared with its typography and layout control",
+      "Photorealism and cARCKHÉtic look are not its headline strength compared with its typography and layout control",
       "Short one-line prompts underuse the architecture and give generic results",
       "Max output 2048x2048"
     ],
@@ -198,7 +198,7 @@
       "Do not exceed 5000 prompt characters or 500 negative_prompt characters",
       "Do not describe copy indirectly ('a title about coffee'); give the literal string",
       "Do not mix more than two languages of in-image copy in one pass without declaring each",
-      "Do not rely on it as your photoreal-cinematic engine when typography is not the point",
+      "Do not rely on it as your photoreal-cARCKHÉtic engine when typography is not the point",
       "Do not restate negatives inside the prompt body, it competes with negative_prompt"
     ],
     "negative_prompt_supported": true,
@@ -227,7 +227,7 @@
     },
     "worked_example": {
       "user_idea": "a poster for my hot sauce brand Ember, bilingual English and Chinese",
-      "optimized_prompt": "Bilingual product poster, 4:5 portrait, print-quality matte finish. Layout: top sixth is a title band on a charcoal field; the middle half is a centered hero product shot; a narrow right sidebar carries three stacked feature labels; the bottom eighth is a footer strip with the brand mark on the left and a web address on the right. Copy: the title reads \"EMBER\" in very large bold condensed uppercase Latin, with \"焰辣\" directly beneath it in large bold simplified Chinese at roughly half the title height; the subhead reads \"SMOKED HABANERO HOT SAUCE\"; the three sidebar labels read \"SLOW SMOKED\", \"NO FILLERS\", \"SMALL BATCH\" in small uppercase; the footer reads \"emberhotsauce.com\". Typography: one condensed grotesque family, three clear weights, tight tracking on the title, generous leading in the sidebar. Palette: #C1381F ember red, #1A1A18 charcoal, #F2EDE4 bone white. Visual: a single tall glass bottle of deep red sauce with a matte black cap, centered, single hard key light from the upper right, long dramatic shadow, real photographic grain, subtle paper texture over the whole poster. All text must be crisp and perfectly legible at normal viewing size, correctly spelled in both scripts."
+      "optimized_prompt": "Bilingual product poster, 4:5 portrait, print-quality matte finish. Layout: top sixth is a title band on a charcoal field; the middle half is a centered hero product shot; a narrow right sidebar carries three stacked feature labels; the bottom eighth is a footer strip with the brand mark on the left and a web address on the right. Copy: the title reads \"EMBER\" in very large bold condensed uppercase Latin, with \"ç„°è¾£\" directly beneath it in large bold simplified Chinese at roughly half the title height; the subhead reads \"SMOKED HABANERO HOT SAUCE\"; the three sidebar labels read \"SLOW SMOKED\", \"NO FILLERS\", \"SMALL BATCH\" in small uppercase; the footer reads \"emberhotsauce.com\". Typography: one condensed grotesque family, three clear weights, tight tracking on the title, generous leading in the sidebar. Palette: #C1381F ember red, #1A1A18 charcoal, #F2EDE4 bone white. Visual: a single tall glass bottle of deep red sauce with a matte black cap, centered, single hard key light from the upper right, long dramatic shadow, real photographic grain, subtle paper texture over the whole poster. All text must be crisp and perfectly legible at normal viewing size, correctly spelled in both scripts."
     },
     "sources": [
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=alibaba/qwen-image-3/text-to-image",

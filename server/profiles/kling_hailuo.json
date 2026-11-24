@@ -14,8 +14,8 @@
     "family": "kling",
     "modality": "text-to-video",
     "strengths": [
-      "Cinematic realism, physical motion plausibility, human body mechanics",
-      "Responds strongly to explicit cinematography language (shot size, lens, camera move) as style cues",
+      "CARCKHÉtic realism, physical motion plausibility, human body mechanics",
+      "Responds strongly to explicit cARCKHÉtography language (shot size, lens, camera move) as style cues",
       "Holds a single continuous action over 5-10s without cutting",
       "Commercial/product-ad look: shallow depth of field, studio lighting, glossy surfaces"
     ],
@@ -28,7 +28,7 @@
     ],
     "prompt_style": "paragraph",
     "ideal_length_words": [45, 120],
-    "structure_template": "[Camera/shot framing]. [Subject + concrete appearance details]. [Subject movement, one primary action with an endpoint]. [Scene/environment]. [Lighting + atmosphere]. [Optional style/lens cue].  — Kling's official formula is: Subject (Subject Description) + Subject Movement + Scene (Scene Description) + (Camera Language + Lighting + Atmosphere). Leading with the shot framing is also valid; order is flexible, content is not.",
+    "structure_template": "[Camera/shot framing]. [Subject + concrete appearance details]. [Subject movement, one primary action with an endpoint]. [Scene/environment]. [Lighting + atmosphere]. [Optional style/lens cue].  â€” Kling's official formula is: Subject (Subject Description) + Subject Movement + Scene (Scene Description) + (Camera Language + Lighting + Atmosphere). Leading with the shot framing is also valid; order is flexible, content is not.",
     "motion_vocabulary": [
       "slow push in",
       "slow pull out",
@@ -59,7 +59,7 @@
       "Name exactly ONE primary subject action and ONE primary camera move per generation.",
       "Give the action an endpoint ('...then settles back into place', '...and holds'), which suppresses drift and loop artifacts.",
       "Front-load concrete subject detail (clothing, material, hair, posture) so identity stays stable across the clip.",
-      "Use cinematography vocabulary (24mm, f/2.8, anamorphic, backlit) as STYLE cues; the model pattern-matches them, it does not simulate optics.",
+      "Use cARCKHÉtography vocabulary (24mm, f/2.8, anamorphic, backlit) as STYLE cues; the model pattern-matches them, it does not simulate optics.",
       "Keep lighting descriptors internally consistent (one light story per clip).",
       "For product commercials: describe the product's material and finish explicitly (brushed aluminum, matte-black recycled plastic, condensation on cold glass) plus a surface and a light source; then one slow move (push in, orbit, or rack focus).",
       "For a human presenter holding a product: state the hold ('holds the can at chest height, label facing camera, steady'), and state that the product stays in frame. Presenter delivery reads better as 'speaks to camera' framing than as lip-synced dialogue, since this endpoint returns no audio.",
@@ -69,7 +69,7 @@
       "Do not stack compound camera motion (no '360 orbit while zooming and craning').",
       "Do not request legible logos, brand wordmarks, packaging copy, or UI text in text-to-video; use image-to-video with a real product image instead.",
       "Do not write shot lists or multi-scene scripts for a 5s clip; one shot per generation.",
-      "Do not pad with adjectives that carry no visual (epic, breathtaking, cinematic masterpiece).",
+      "Do not pad with adjectives that carry no visual (epic, breathtaking, cARCKHÉtic masterpiece).",
       "Do not exceed 2500 characters (hard API limit on both prompt and negative_prompt).",
       "Do not raise cfg_scale to force compliance; high values stiffen motion and increase artifacting."
     ],
@@ -150,7 +150,7 @@
       "Use tail_image_url when you need a specific final frame (e.g. hero pack shot) so the model interpolates toward it."
     ],
     "dont": [
-      "Do not restate the image contents ('a blonde woman in a red jacket holding a blue bottle') — that is the single biggest cause of the product changing shape mid-clip.",
+      "Do not restate the image contents ('a blonde woman in a red jacket holding a blue bottle') â€” that is the single biggest cause of the product changing shape mid-clip.",
       "Do not introduce objects, people, or backgrounds that are absent from the source frame.",
       "Do not request text changes, label edits, or new on-pack copy.",
       "Do not ask for large translations of the subject or a full turn-around from one still.",
@@ -213,7 +213,7 @@
     ],
     "prompt_style": "paragraph",
     "ideal_length_words": [40, 100],
-    "structure_template": "[Optional camera directive]. [Subject with brief concrete description] [performs one specific action]. [Scene/environment]. [Lighting]. [Mood/style]. — MiniMax responds best when the subject's physical action is described first and most specifically, with camera and style as support rather than the lead.",
+    "structure_template": "[Optional camera directive]. [Subject with brief concrete description] [performs one specific action]. [Scene/environment]. [Lighting]. [Mood/style]. â€” MiniMax responds best when the subject's physical action is described first and most specifically, with camera and style as support rather than the lead.",
     "motion_vocabulary": [
       "push in",
       "pull out",
@@ -338,7 +338,7 @@
       "Turn prompt_optimizer off for product preservation; its rewrites are the main uncontrolled variable on this endpoint.",
       "If the product should be motionless, say the camera moves and the product stays locked."
     ],
-    "duration_and_fps": "duration enum '6' or '10' seconds (default '6'). resolution enum '512P' or '768P' (default '768P') — this endpoint DOES expose resolution, unlike the standard text-to-video endpoint. No aspect_ratio parameter: framing is inherited from image_url. fps not exposed or stated in the fal schema. Output is an MP4 URL.",
+    "duration_and_fps": "duration enum '6' or '10' seconds (default '6'). resolution enum '512P' or '768P' (default '768P') â€” this endpoint DOES expose resolution, unlike the standard text-to-video endpoint. No aspect_ratio parameter: framing is inherited from image_url. fps not exposed or stated in the fal schema. Output is an MP4 URL.",
     "key_params": {
       "image_url": "Required. First frame and anchor.",
       "prompt": "Required, max 2000 chars. Motion only.",

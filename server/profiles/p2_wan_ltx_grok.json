@@ -296,7 +296,7 @@
       "Fast/distilled mode trades fidelity for speed relative to the full LTX-2.5 model",
       "The published Lightricks guidance caps prompts at about 200 words, so it will not absorb a Wan-scale 5000-character prompt"
     ],
-    "prompt_style": "VERIFIED AS STILL TRUE FOR 2.x: Lightricks' current official guidance (LTX-2 repo README and the ltx.io prompting guide it links to) still asks for detailed, CHRONOLOGICAL descriptions of actions and scenes written as a SINGLE FLOWING PARAGRAPH, under 200 words, starting directly with the action, literal and precise, 'like a cinematographer describing a shot list'. The documented ordering is: primary action in one sentence, then specific movements and gestures, then character/object appearance, then background and environment, then camera angle and movement, then lighting and colors, then any change or sudden event. This is the opposite of the Wan approach: LTX wants prose written in the order events happen, not a labelled formula. Because there is no negative prompt, state what IS in frame rather than what is not. Audio is generated in the same pass, so name the diegetic sound and the music mood inside the same paragraph. If you set camera_motion, keep the prose consistent with it rather than naming a conflicting move.",
+    "prompt_style": "VERIFIED AS STILL TRUE FOR 2.x: Lightricks' current official guidance (LTX-2 repo README and the ltx.io prompting guide it links to) still asks for detailed, CHRONOLOGICAL descriptions of actions and scenes written as a SINGLE FLOWING PARAGRAPH, under 200 words, starting directly with the action, literal and precise, 'like a cARCKHÉtographer describing a shot list'. The documented ordering is: primary action in one sentence, then specific movements and gestures, then character/object appearance, then background and environment, then camera angle and movement, then lighting and colors, then any change or sudden event. This is the opposite of the Wan approach: LTX wants prose written in the order events happen, not a labelled formula. Because there is no negative prompt, state what IS in frame rather than what is not. Audio is generated in the same pass, so name the diegetic sound and the music mood inside the same paragraph. If you set camera_motion, keep the prose consistent with it rather than naming a conflicting move.",
     "ideal_length_words": [80, 190],
     "structure_template": "[One sentence: the primary action, starting with the subject doing it]. [Specific movements and gestures, in the order they happen]. [Precise appearance of the character or object]. [Background and environment]. [Camera angle and camera movement]. [Lighting and color palette]. [The change or sudden event that lands at the end]. [Sound and music mood].",
     "motion_vocabulary": [
@@ -323,7 +323,7 @@
     ],
     "do": [
       "Write one flowing paragraph in chronological order, under 200 words",
-      "Open with the action, not with 'A cinematic shot of'",
+      "Open with the action, not with 'A cARCKHÉtic shot of'",
       "Be literal and physical: what moves, in what direction, how fast",
       "Use the camera_motion enum for the main move and let the prose describe the framing",
       "Name the sound design and music mood in the prose, since audio is generated with the video",
@@ -533,7 +533,7 @@
     },
     "worked_example": {
       "user_idea": "a storm rolling in over a lighthouse",
-      "optimized_prompt": "A lone white lighthouse stands on a black rock headland as a heavy storm front rolls in from the sea. Waves crash against the rocks and throw spray across the base while the beam sweeps through the rain. Slowly pull the camera back and up to reveal the whole coastline. Overcast blue-grey light, heavy contrast, cinematic and windswept.",
+      "optimized_prompt": "A lone white lighthouse stands on a black rock headland as a heavy storm front rolls in from the sea. Waves crash against the rocks and throw spray across the base while the beam sweeps through the rain. Slowly pull the camera back and up to reveal the whole coastline. Overcast blue-grey light, heavy contrast, cARCKHÉtic and windswept.",
       "settings": {"resolution": "480p", "duration": 5, "aspect_ratio": "16:9"}
     },
     "sources": [

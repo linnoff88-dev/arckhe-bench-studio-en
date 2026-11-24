@@ -2,7 +2,7 @@
 
 # Bench Studio
 
-**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
 ### Stop renting the wrapper. Own the creative layer.
 
@@ -14,7 +14,7 @@ A local-first creative studio for images, videos, websites, designed PDFs, and A
 ![5 providers](https://img.shields.io/badge/providers-5-6D7CFF.svg)
 ![MCP ready](https://img.shields.io/badge/MCP-ready-171A21.svg)
 
-**[Quick start](#run-it-in-three-minutes)** · **[Tips](#tips-that-save-you-time-and-money)** · **[How it works in depth](docs/COMO-FUNCIONA.md)** · **[What changed and why](docs/HISTORICO.md)** · **[Security](#security-and-privacy)**
+**[Quick start](#run-it-in-three-minutes)** Â· **[Tips](#tips-that-save-you-time-and-money)** Â· **[How it works in depth](docs/COMO-FUNCIONA.md)** Â· **[What changed and why](docs/HISTORICO.md)** Â· **[Security](#security-and-privacy)**
 
 </div>
 
@@ -34,17 +34,17 @@ units instead of disappearing into mystery credits.
 > history, uploads, private database, personal paths, credentials, or local
 > build artifacts. Your archive begins empty.
 
-## 📖 User guide
+## ðŸ“– User guide
 
-Complete guide (landing page + walkthrough): **https://inematds.github.io/bench-studio-en/guia/en/**
+Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/
 
 ## Why this exists
 
-Most creative AI products combine five useful pieces—model access, prompt
-polish, routing, storage, and billing—then hide the seams behind a monthly plan.
+Most creative AI products combine five useful piecesâ€”model access, prompt
+polish, routing, storage, and billingâ€”then hide the seams behind a monthly plan.
 Bench keeps the convenience while making every seam inspectable.
 
-| Instead of… | Bench gives you… |
+| Instead ofâ€¦ | Bench gives youâ€¦ |
 | --- | --- |
 | One provider's model roadmap | A curated registry you can add to or replace |
 | A generic upload box | Controls derived from each endpoint's accepted inputs |
@@ -68,7 +68,7 @@ portable layer that connects your ideas, tools, providers, files, and costs.
 
 **That is the whole list.** Every provider is optional and degrades on its own:
 a missing key makes those models show as unavailable, with the reason and how to
-fix it — the studio still starts. Bring at least one of these to generate
+fix it â€” the studio still starts. Bring at least one of these to generate
 anything:
 
 | Provider | Models | Cost | What you need |
@@ -77,13 +77,13 @@ anything:
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [inemaimg](https://github.com/inematds/inemaimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | zero (your GPU) | a running local server |
 
 **Optional, but worth it**
 
 - A [Google AI Studio](https://aistudio.google.com/apikey) or
   [OpenRouter](https://openrouter.ai/keys) key for prompt refinement. Without
-  any refiner your prompt is sent raw — which Agnes rejects, because it requires
+  any refiner your prompt is sent raw â€” which Agnes rejects, because it requires
   English.
 - Google Chrome, for PDF printing and visual preflight.
 - A signed-in Codex or Claude Code, for agent-driven website and document builds.
@@ -91,7 +91,7 @@ anything:
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/inematds/bench-studio-en.git
+git clone https://github.com/linnoff88-dev/bench-studio-en.git
 cd bench-studio-en
 npm install
 ```
@@ -102,7 +102,7 @@ npm install
 cp .env.example .env
 ```
 
-Fill in whatever you have. `.env.example` documents all 19 variables — what each
+Fill in whatever you have. `.env.example` documents all 19 variables â€” what each
 one unlocks, how it bills, and where to create the key. Keys stay server-side and
 are never sent to the browser; `.env` is gitignored and written with owner-only
 permissions.
@@ -114,8 +114,8 @@ exported in your shell  >  .env in the project  >  ~/.env
 ```
 
 **Or skip the file entirely:** start the studio and use the **Config** button in
-the top right. It shows every setting — present or missing, where the value came
-from, and the last 4 characters — lets you test each provider, and writes `.env`
+the top right. It shows every setting â€” present or missing, where the value came
+from, and the last 4 characters â€” lets you test each provider, and writes `.env`
 for you. For safety it only accepts writes from the machine running the studio.
 
 ### 3. Start the studio
@@ -141,7 +141,7 @@ PORT=8790 BENCH_API_PORT=8790 BENCH_WEB_PORT=5201 npm run dev
 ## Reaching it from another machine
 
 Both ports bind to loopback, so a fresh install answers nobody but you. Opening
-that up means three things — the interface listening on every interface, a
+that up means three things â€” the interface listening on every interface, a
 firewall rule, and remembering to undo both. One command does all three:
 
 ```bash
@@ -151,8 +151,8 @@ firewall rule, and remembering to undo both. One command does all three:
 ```
 
 `open` prints the address to hand out, then tells you to restart with
-`npm run dev`. `close` reverses exactly what `open` did — reading a state file
-written at open time, not guessing — and leaves the SSH rule alone, because
+`npm run dev`. `close` reverses exactly what `open` did â€” reading a state file
+written at open time, not guessing â€” and leaves the SSH rule alone, because
 deleting that is how people lock themselves out of their own server.
 
 Two flags worth knowing:
@@ -163,12 +163,12 @@ Two flags worth knowing:
 ```
 
 **`open` offers to set a password before it opens anything.** Say yes and it
-hands over to `npm run set-password`; press Enter — or answer `n` — and the
+hands over to `npm run set-password`; press Enter â€” or answer `n` â€” and the
 studio opens without one, which is the documented default. The offer is there
 because of the asymmetry below: this is the last moment where setting a password
 is one keystroke away.
 
-**The password cannot be set or changed from the other machine — not even after
+**The password cannot be set or changed from the other machine â€” not even after
 you log in.** `POST /api/config/password` answers 403 to anything that did not
 come from loopback, session or no session, and the Config screen says so instead
 of showing you a dead field. That rule is what stops whoever finds an open port
@@ -190,7 +190,7 @@ in transit. For anything that stays up, read the next section.
 In rough order of what actually protects you:
 
 1. **Set a password, at install time.** On a machine that will be reachable, make
-   it part of the setup — `npm install`, then `npm run set-password`, then
+   it part of the setup â€” `npm install`, then `npm run set-password`, then
    `./scripts/remote.sh open`. Doing it in that order means the studio is never
    open without one, and you never need the password screen you cannot use from
    the network anyway.
@@ -199,7 +199,7 @@ In rough order of what actually protects you:
 3. **Narrow who can reach it.** `./scripts/remote.sh open --ip <your-ip>` beats
    an open port. A Tailscale address beats both, and needs no port at all.
 4. **Turn the firewall on.** `./scripts/remote.sh open --firewall` allows SSH
-   first, then enables ufw. Also check your VPS provider's own firewall panel —
+   first, then enables ufw. Also check your VPS provider's own firewall panel â€”
    it sits in front of ufw and answers to nobody on the machine.
 5. **Terminate HTTPS in front.** Point a domain at the machine and put nginx or
    Caddy in front with a Let's Encrypt certificate, proxying `/api`, `/media`,
@@ -208,13 +208,13 @@ In rough order of what actually protects you:
    this, make the proxy send `X-Forwarded-For`: the machine-only rule below
    depends on it.
 6. **Run it as its own user, not root,** under a systemd unit, with `.env` at
-   `600` — which is how the studio writes it.
+   `600` â€” which is how the studio writes it.
 7. **Close it when the test ends.** `./scripts/remote.sh close`. An exposure you
    forgot about is the one that costs you provider credits.
 
 ## Tips that save you time and money
 
-**Start with the free routes.** Agnes (4 models) and inemaimg (2, on your own
+**Start with the free routes.** Agnes (4 models) and ARCKHÉimg (2, on your own
 GPU) cost nothing. In the Model catalog, the **No cost** switch turns exactly
 that group on. Use them to find the prompt that works, then spend on the model
 that renders it best.
@@ -226,10 +226,10 @@ old result still works. Deleting `data/catalog-prefs.json` restores the factory
 state.
 
 **Refine before you spend.** The refined prompt is editable before submission.
-Read it. It is the cheapest place to catch a misunderstanding — after you submit,
+Read it. It is the cheapest place to catch a misunderstanding â€” after you submit,
 the fix costs another run.
 
-**Keep two refiners configured.** The chain is Gemini → OpenRouter → local Codex.
+**Keep two refiners configured.** The chain is Gemini â†’ OpenRouter â†’ local Codex.
 With a single one, an exhausted quota takes the whole studio down: the prompt
 goes through raw, and Agnes rejects non-English with an error that looks like an
 Agnes problem but is not.
@@ -239,7 +239,7 @@ prompt, original idea and attachments. Redo restores all of it, so you can tweak
 one thing without paying for a rewrite.
 
 **The same model can exist on two routes.** Veo, Nano Banana, gpt-image and
-gemini-image appear via more than one provider — with different bills (dollars on
+gemini-image appear via more than one provider â€” with different bills (dollars on
 fal, plan credits on Kling). The provider is shown next to the name in the
 picker; it is a real choice, not a duplicate.
 
@@ -247,16 +247,16 @@ picker; it is a real choice, not a duplicate.
 failures. Nothing is resubmitted behind your back.
 
 **Watch disk, not CPU.** Every file is mirrored locally because provider URLs
-expire — 24h on Kling, temporary on Agnes. Roughly 1.3 MB per image and 0.7–5 MB
+expire â€” 24h on Kling, temporary on Agnes. Roughly 1.3 MB per image and 0.7â€“5 MB
 per video. The studio idles at 274 MB of RAM.
 
 **Building a website? Prefer an agent.** Codex and Claude Code write the files
 themselves and fix their own mistakes. The model engines (local Qwen, OpenRouter)
-only return text, so they need no sandbox and cost nothing — but they need more
+only return text, so they need no sandbox and cost nothing â€” but they need more
 supervision.
 
 **Point the builder at a reference you own.** Set a site or PDF of yours in
-Config and the builder calibrates its finish against it — tokens, fonts, palette,
+Config and the builder calibrates its finish against it â€” tokens, fonts, palette,
 radii. It never copies brand, copy, structure or files.
 
 ## What you can make
@@ -288,7 +288,7 @@ flowchart LR
     API --> Quote["Quote and pricing engine"]
 
     Prompt --> Router
-    Router --> Prov["fal · Kling · Agnes · kie · inemaimg"]
+    Router --> Prov["fal Â· Kling Â· Agnes Â· kie Â· ARCKHÉimg"]
     Prov --> Mirror["Local media mirror"]
 
     API --> Projects["Website and PDF runner"]
@@ -325,7 +325,7 @@ flowchart TB
 ```
 
 An aggregator may not always be the cheapest route. Bench makes that tradeoff
-explicit instead of calling it “zero markup.”
+explicit instead of calling it â€œzero markup.â€
 
 ## One request, from idea to receipt
 
@@ -406,11 +406,11 @@ The repository starts with no `data/` directory. Bench creates it on first run:
 
 ```text
 data/
-├── bench.db              # generations, assets, spend, and projects
-├── inputs/               # mirrored uploads
-├── outputs/              # mirrored generations
-├── previews/             # local video posters
-└── projects/             # website and document source files
+â”œâ”€â”€ bench.db              # generations, assets, spend, and projects
+â”œâ”€â”€ inputs/               # mirrored uploads
+â”œâ”€â”€ outputs/              # mirrored generations
+â”œâ”€â”€ previews/             # local video posters
+â””â”€â”€ projects/             # website and document source files
 ```
 
 The entire directory is ignored by Git. Deleting a result removes its local
@@ -447,21 +447,21 @@ workflow guidance. MCP provides the live execution layer.
 
 ```text
 bench-studio-public/
-├── src/                     # React interface
-├── server/
-│   ├── server.mjs           # loopback API and orchestration
-│   ├── mcp.mjs              # stdio MCP server
-│   ├── registry.json        # curated production roster
-│   ├── capabilities.json    # accepted-input contracts
-│   ├── profiles/            # prompt and pricing intelligence
-│   └── mcp-app/             # embedded MCP interface
-├── integrations/
-│   ├── skills/bench-studio/ # portable agent workflow skill
-│   └── macos/               # optional launch-agent templates
-├── tests/                   # contracts, persistence, API, a11y, and E2E
-├── docs/                    # public README media
-├── .env.example             # placeholders only
-└── package.json
+â”œâ”€â”€ src/                     # React interface
+â”œâ”€â”€ server/
+â”‚   â”œâ”€â”€ server.mjs           # loopback API and orchestration
+â”‚   â”œâ”€â”€ mcp.mjs              # stdio MCP server
+â”‚   â”œâ”€â”€ registry.json        # curated production roster
+â”‚   â”œâ”€â”€ capabilities.json    # accepted-input contracts
+â”‚   â”œâ”€â”€ profiles/            # prompt and pricing intelligence
+â”‚   â””â”€â”€ mcp-app/             # embedded MCP interface
+â”œâ”€â”€ integrations/
+â”‚   â”œâ”€â”€ skills/bench-studio/ # portable agent workflow skill
+â”‚   â””â”€â”€ macos/               # optional launch-agent templates
+â”œâ”€â”€ tests/                   # contracts, persistence, API, a11y, and E2E
+â”œâ”€â”€ docs/                    # public README media
+â”œâ”€â”€ .env.example             # placeholders only
+â””â”€â”€ package.json
 ```
 
 ## Documentation
@@ -470,7 +470,7 @@ bench-studio-public/
 |---|---|
 | [`docs/COMO-FUNCIONA.md`](docs/COMO-FUNCIONA.md) | How the system works inside: the provider contract, the traps measured per provider, cost classes, availability vs curation, the refine chain, the builder, and the security model |
 | [`docs/ACESSO-REMOTO.md`](docs/ACESSO-REMOTO.md) | Remote access and VPS setup: why the password comes before the port, what `remote.sh` touches, hardening order, and what is still open |
-| [`docs/HISTORICO.md`](docs/HISTORICO.md) | Everything built on top of the original kit, and every bug found — separating the ones that were already there from the ones introduced along the way |
+| [`docs/HISTORICO.md`](docs/HISTORICO.md) | Everything built on top of the original kit, and every bug found â€” separating the ones that were already there from the ones introduced along the way |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version by version |
 | [`.env.example`](.env.example) | All 19 settings, what each unlocks, and where to get the key |
 | [`SECURITY.md`](SECURITY.md) | Threat model and reporting |
@@ -487,7 +487,7 @@ bench-studio-public/
 | `npm run mcp` | Start the stdio MCP server. |
 | `npm run set-password` | Set or change the studio password (`-- --remove` clears it). |
 | `./scripts/remote.sh open` | Publish the interface on this machine's IP, firewall rule included. |
-| `./scripts/remote.sh close` | Undo it — back to local access only. |
+| `./scripts/remote.sh close` | Undo it â€” back to local access only. |
 | `./scripts/remote.sh status` | Open or closed, on which port, with or without a password. |
 | `npm run test:contracts` | Run API, persistence, and model-contract tests. |
 | `npm run test:mcp` | Smoke-test MCP discovery and media behavior. |
@@ -496,12 +496,12 @@ bench-studio-public/
 
 ## Security and privacy
 
-**Default posture.** Both ports bind to loopback and there is **no password** —
+**Default posture.** Both ports bind to loopback and there is **no password** â€”
 talking to your own machine should not require one. Nothing leaves your machine
 except the calls you make to the providers you configured.
 
 **Keys.** Read server-side, never returned to the UI. The Config screen shows
-presence, origin and the last 4 characters — never the value. `.env` is written
+presence, origin and the last 4 characters â€” never the value. `.env` is written
 with owner-only permissions (`600`) and is gitignored.
 
 **Optional password.** Set `BENCH_PASSWORD` and the API requires a session:
@@ -513,7 +513,7 @@ npm run set-password -- --remove
 
 Stored as a scrypt hash, so nobody reads your password out of the file. Setting
 or changing it signs everyone else out immediately. Forgot it? Delete the line
-from `.env` and restart — that is the recovery path, on purpose, because whoever
+from `.env` and restart â€” that is the recovery path, on purpose, because whoever
 has that file already has the keys inside it.
 
 The password protects the API and your generated files. The interface shell is
@@ -521,7 +521,7 @@ still served to anyone who reaches the port, but without a session it shows
 nothing. Hiding the shell too is a reverse proxy's job, not this process's.
 
 **Writing settings is machine-only.** Even with a valid session, `POST` to the
-config endpoints is refused from the network — changing keys requires being at
+config endpoints is refused from the network â€” changing keys requires being at
 the machine. This survives the dev proxy: the API only trusts a forwarded origin
 when the socket is already loopback, so a request from the network cannot forge
 one.
@@ -542,7 +542,7 @@ the service.
 
 ## Honest boundaries
 
-- Bench is a local, single-user tool—not a hosted multi-tenant SaaS product.
+- Bench is a local, single-user toolâ€”not a hosted multi-tenant SaaS product.
 - The registry is curated intentionally; catalog presence does not guarantee
   production admission.
 - Accepted inputs do not guarantee creative fidelity.
@@ -569,6 +569,6 @@ Bench Studio Public is available under the [MIT License](LICENSE).
 
 <div align="center">
 
-**The models do the heavy lifting. Bench makes the layer around them visible—and yours.**
+**The models do the heavy lifting. Bench makes the layer around them visibleâ€”and yours.**
 
 </div>

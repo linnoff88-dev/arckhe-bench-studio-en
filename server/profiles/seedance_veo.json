@@ -11,7 +11,7 @@
     "modality": "text-to-video",
     "strengths": [
       "Native synchronized audio: dialogue, sound effects and ambience are generated with the picture, no separate audio pass",
-      "Best-in-class prompt adherence for cinematography language (shot size, lens, camera move, lighting) because Google documents that exact vocabulary",
+      "Best-in-class prompt adherence for cARCKHÉtography language (shot size, lens, camera move, lighting) because Google documents that exact vocabulary",
       "Handles multi-shot sequences inside one generation via timestamp prompting ([00:00-00:02] ... [00:02-00:04] ...)",
       "Photoreal humans and lip-synced speech",
       "Tolerates and rewards long, dense paragraph prompts; more detail equals more control per Google's guide"
@@ -25,8 +25,8 @@
     ],
     "prompt_style": "paragraph",
     "ideal_length_words": [40, 120],
-    "structure_template": "[Cinematography: shot size + camera move + lens] , [Subject: specific physical description] , [Action: single continuous verb phrase] , [Context: location and background detail] . [Style and ambiance: film stock / genre / lighting / color] . [Audio block: dialogue, SFX:, Ambient noise:]",
-    "structure_source_note": "Google Cloud's official formula is [Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance]. DeepMind's guide lists seven components: shot framing and motion, style, lighting, character description, location, action, dialogue.",
+    "structure_template": "[CARCKHÉtography: shot size + camera move + lens] , [Subject: specific physical description] , [Action: single continuous verb phrase] , [Context: location and background detail] . [Style and ambiance: film stock / genre / lighting / color] . [Audio block: dialogue, SFX:, Ambient noise:]",
+    "structure_source_note": "Google Cloud's official formula is [CARCKHÉtography] + [Subject] + [Action] + [Context] + [Style & Ambiance]. DeepMind's guide lists seven components: shot framing and motion, style, lighting, character description, location, action, dialogue.",
     "motion_vocabulary": [
       "dolly shot",
       "dolly in",
@@ -54,7 +54,7 @@
     "audio_prompting": "Veo 3 generates native audio. Documented syntax from Google Cloud's Veo 3.1 guide: dialogue as `A woman says, \"We have to leave now.\"` (attribute the line to a named subject, keep it short enough to speak inside the clip duration); sound effects on their own labeled clause as `SFX: thunder cracks in the distance`; ambience as `Ambient noise: the quiet hum of a starship bridge`. Google does NOT document a subtitle-avoidance mechanism. The widely reported community fix, NOT in Google docs, is to attribute speech with a colon and avoid bare quoted text floating without a speaker, and to put `subtitles, captions, on-screen text, watermark` in `negative_prompt`. Treat the negative_prompt route as the reliable one since it is a real API field. Set generate_audio=false when audio is not wanted; that also removes the subtitle risk entirely and is cheaper.",
     "do": [
       "Write ONE paragraph, present tense, describing one continuous unbroken action; the model gets 8 seconds",
-      "Open the paragraph with the camera (shot size + move), because the documented formula puts cinematography first",
+      "Open the paragraph with the camera (shot size + move), because the documented formula puts cARCKHÉtography first",
       "Describe people concretely: 'a woman in her twenties with wavy brown hair and light freckles', never 'a person'",
       "Name the lighting and the film look explicitly (harsh fluorescents, green monitor glow, slightly grainy 1980s color film)",
       "Put audio in its own trailing clauses using the SFX: and Ambient noise: labels",
@@ -94,7 +94,7 @@
     },
     "worked_example": {
       "user_idea": "a guy realizing his startup dashboard finally has users",
-      "optimized_prompt": "Slow dolly in on a medium shot, a founder in his early thirties with a three-day beard and a faded grey hoodie, leaning toward a laptop and slowly breaking into a disbelieving grin as a live user counter climbs on screen, in a small dark apartment office at 2am with takeout containers and a whiteboard behind him. Lit only by the cold blue laptop glow and a warm desk lamp, shallow depth of field, muted modern cinematic color, slight film grain. He says, \"They're actually using it.\" SFX: soft keyboard clicks, a single notification chime. Ambient noise: quiet street traffic through a closed window."
+      "optimized_prompt": "Slow dolly in on a medium shot, a founder in his early thirties with a three-day beard and a faded grey hoodie, leaning toward a laptop and slowly breaking into a disbelieving grin as a live user counter climbs on screen, in a small dark apartment office at 2am with takeout containers and a whiteboard behind him. Lit only by the cold blue laptop glow and a warm desk lamp, shallow depth of field, muted modern cARCKHÉtic color, slight film grain. He says, \"They're actually using it.\" SFX: soft keyboard clicks, a single notification chime. Ambient noise: quiet street traffic through a closed window."
     },
     "sources": [
       "https://fal.ai/models/fal-ai/veo3/fast/api",
@@ -109,7 +109,7 @@
     "strengths": [
       "Preserves the supplied start frame's subject, product and branding when the prompt describes motion only",
       "Native audio still available, so a product still can become a clip with ambience and a voice line in one call",
-      "Same documented cinematography vocabulary as the text-to-video endpoint",
+      "Same documented cARCKHÉtography vocabulary as the text-to-video endpoint",
       "aspect_ratio 'auto' derives framing from the image, avoiding a forced crop"
     ],
     "weaknesses": [
@@ -181,8 +181,8 @@
       "aspect_ratio": "auto"
     },
     "worked_example": {
-      "user_idea": "make my sneaker photo feel premium and cinematic",
-      "optimized_prompt": "Slow dolly in on the sneaker, holding it centered and in sharp focus while the background falls softly out of focus. Fine dust motes drift through the light. The key light slowly sweeps across the surface from left to right, revealing texture and a soft specular highlight. The shoe itself stays completely still and unchanged. Subtle handheld micro-movement, cinematic, shallow depth of field."
+      "user_idea": "make my sneaker photo feel premium and cARCKHÉtic",
+      "optimized_prompt": "Slow dolly in on the sneaker, holding it centered and in sharp focus while the background falls softly out of focus. Fine dust motes drift through the light. The key light slowly sweeps across the surface from left to right, revealing texture and a soft specular highlight. The shoe itself stays completely still and unchanged. Subtle handheld micro-movement, cARCKHÉtic, shallow depth of field."
     },
     "sources": [
       "https://fal.ai/models/fal-ai/veo3/fast/image-to-video/api",
@@ -246,7 +246,7 @@
       "Do not write audio, dialogue, sound effects or music into the prompt; the model produces no audio and the words only waste conditioning",
       "Do not use 'handheld', 'dynamic camera', 'chaotic camera' unless instability is the goal",
       "Do not promise the user 1080p or 4K from this endpoint",
-      "Do not write a Veo-style long cinematic paragraph; keep it clause-based and tight",
+      "Do not write a Veo-style long cARCKHÉtic paragraph; keep it clause-based and tight",
       "Do not stack more than one camera move unless deliberately using the lens-switch multi-shot construction",
       "Do not rely on it for close-up photoreal faces or readable on-screen text"
     ],
@@ -274,7 +274,7 @@
     },
     "worked_example": {
       "user_idea": "a cool shot of a coffee shop in the rain",
-      "optimized_prompt": "A lone barista in a black apron wiping down a steel espresso machine, steam curling upward from the group head, inside a small warm-lit corner cafe at night with rain streaking down the front window and neon reflections on wet asphalt outside, camera slowly pushes in from the doorway, cinematic photorealistic, moody amber and teal, shallow depth of field"
+      "optimized_prompt": "A lone barista in a black apron wiping down a steel espresso machine, steam curling upward from the group head, inside a small warm-lit corner cafe at night with rain streaking down the front window and neon reflections on wet asphalt outside, camera slowly pushes in from the doorway, cARCKHÉtic photorealistic, moody amber and teal, shallow depth of field"
     },
     "sources": [
       "https://fal.ai/models/fal-ai/bytedance/seedance/v1/lite/text-to-video/api",

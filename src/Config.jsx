@@ -31,7 +31,7 @@ export default function Config({ onClose }) {
   useEffect(() => { load(); }, [load]);
 
   async function save() {
-    // An empty box for a secret means "keep what is there", never "delete it" —
+    // An empty box for a secret means "keep what is there", never "delete it" â€”
     // the box starts empty by design (we never receive the value), so treating
     // empty as a delete would wipe a key on a stray keystroke. Clearing a secret
     // is done in the .env file itself, where the intent is unambiguous.
@@ -51,7 +51,7 @@ export default function Config({ onClose }) {
       if (!res.ok) throw new Error(body.error || `Save failed (${res.status})`);
       setState(body);
       setDrafts({});
-      setNotice(`Saved to .env. Restart the server for the change to take effect — half of it is read at boot.`);
+      setNotice(`Saved to .env. Restart the server for the change to take effect â€” half of it is read at boot.`);
     } catch (e) { setError(String(e.message ?? e)); }
     finally { setBusy(false); }
   }
@@ -67,7 +67,7 @@ export default function Config({ onClose }) {
     }
   }
 
-  if (!state && !error) return <aside className="sheet"><div className="sheet-body"><p>Loading configuration…</p></div></aside>;
+  if (!state && !error) return <aside className="sheet"><div className="sheet-body"><p>Loading configurationâ€¦</p></div></aside>;
 
   const readOnly = state && !state.writable;
   const passwordSet = !!state?.fields?.find((f) => f.key === "BENCH_PASSWORD")?.present;
@@ -109,7 +109,7 @@ export default function Config({ onClose }) {
 
         {readOnly && (
           <p className="config-alert" role="status">
-            <strong>Read-only from here.</strong> Settings change only from the machine running the studio —
+            <strong>Read-only from here.</strong> Settings change only from the machine running the studio â€”
             that is what stops whoever reaches an open port from taking the studio over. This request came
             from the network.
           </p>
@@ -153,7 +153,7 @@ export default function Config({ onClose }) {
         {!readOnly && (
           <div className="config-actions">
             <button type="button" onClick={save} disabled={busy}>
-              {busy ? "Saving…" : "Save to .env"}
+              {busy ? "Savingâ€¦" : "Save to .env"}
             </button>
             <button type="button" className="ghost-btn" onClick={() => { setDrafts({}); setNotice(null); setError(null); }} disabled={busy}>
               Discard changes
@@ -196,7 +196,7 @@ function PasswordCard({ state, readOnly, onChanged }) {
       <h4>Access</h4>
       <p className="config-note">
         The studio ships with no password, on purpose: talking to your own machine should not need one.
-        A password protects the API — models, results, media, ledger and settings. The interface shell is
+        A password protects the API â€” models, results, media, ledger and settings. The interface shell is
         still served to anyone who reaches the port, but without a session it shows nothing.
       </p>
 
@@ -208,7 +208,7 @@ function PasswordCard({ state, readOnly, onChanged }) {
           <span className={`config-badge ${active ? "on" : "off"}`}>{active ? "password set" : "no password"}</span>
         </div>
         <p className="config-note">
-          Stored as a scrypt hash — the password itself is never written down, so nobody reads it out of
+          Stored as a scrypt hash â€” the password itself is never written down, so nobody reads it out of
           the file. Setting or changing it signs everyone else out immediately.
         </p>
 
@@ -219,7 +219,7 @@ function PasswordCard({ state, readOnly, onChanged }) {
             From the network the honest answer is the command that works. */}
         {readOnly ? (
           <p className="config-alert" role="status">
-            The password changes only from the machine running the studio — a session is not enough, on
+            The password changes only from the machine running the studio â€” a session is not enough, on
             purpose. There, over SSH or at the keyboard:{" "}
             <code>npm run set-password</code>{active ? " (or `-- --remove` to clear it)" : ""}. It takes
             effect immediately, without a restart.
@@ -256,7 +256,7 @@ function providerOf(key) {
   if (key === "FAL_KEY") return "fal";
   if (key === "AGNES_API_KEY") return "agnes";
   if (key === "KIE_API_KEY") return "kie";
-  if (key === "INEMAIMG_URL") return "inemaimg";
+  if (key === "ARCKHÉIMG_URL") return "ARCKHÉimg";
   return null;
 }
 
@@ -274,7 +274,7 @@ function ConfigField({ field, draft, readOnly, onDraft, onTest, test, live }) {
         <span className="spacer" />
         {field.present ? (
           <span className="config-badge on">
-            set{field.masked_tail ? ` ${field.masked_tail}` : ""} · {SOURCE_LABEL[field.source] ?? field.source}
+            set{field.masked_tail ? ` ${field.masked_tail}` : ""} Â· {SOURCE_LABEL[field.source] ?? field.source}
           </span>
         ) : field.using_fallback ? (
           <span className="config-badge">using default {field.fallback}</span>
@@ -285,7 +285,7 @@ function ConfigField({ field, draft, readOnly, onDraft, onTest, test, live }) {
             belongs to whoever is at the machine. */}
         {onTest && !readOnly && (
           <button type="button" className="ghost-btn small" onClick={onTest} disabled={!field.present && !field.using_fallback}>
-            {test?.testing ? "Testing…" : "Test"}
+            {test?.testing ? "Testingâ€¦" : "Test"}
           </button>
         )}
       </div>
@@ -295,24 +295,24 @@ function ConfigField({ field, draft, readOnly, onDraft, onTest, test, live }) {
       {field.shadowed && (
         <p className="config-alert danger">
           The shell exported a different value for this key, and the shell wins. Saving here changes the file
-          but not what the studio is using — that needs a restart without that export (your <code>dev.sh</code> sets
+          but not what the studio is using â€” that needs a restart without that export (your <code>dev.sh</code> sets
           several of these).
         </p>
       )}
 
       {(test && !test.testing) && (
         <p className={`config-alert${test.available ? "" : " danger"}`}>
-          {test.available ? "Answered — this provider is reachable." : `Failed: ${test.reason ?? "no answer"}`}
+          {test.available ? "Answered â€” this provider is reachable." : `Failed: ${test.reason ?? "no answer"}`}
         </p>
       )}
       {!test && live && live.available === false && (
-        <p className="config-alert danger">Currently unavailable: {live.reason}{live.hint ? ` — ${live.hint}` : ""}</p>
+        <p className="config-alert danger">Currently unavailable: {live.reason}{live.hint ? ` â€” ${live.hint}` : ""}</p>
       )}
 
       {readOnly ? (
         field.help && (
           <p className="config-note">
-            Set it on the machine running the studio — <a href={field.help} target="_blank" rel="noreferrer">where to get it</a>.
+            Set it on the machine running the studio â€” <a href={field.help} target="_blank" rel="noreferrer">where to get it</a>.
           </p>
         )
       ) : (

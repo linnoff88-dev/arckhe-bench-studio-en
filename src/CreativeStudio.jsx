@@ -7,7 +7,7 @@ const CONFIG = {
     subhead: "Describe the brand, audience, and desired feeling. Bench builds the complete site locally, with source you can inspect and edit.",
     titleLabel: "Project name",
     titlePlaceholder: "Amethyst jewellery maison",
-    briefPlaceholder: "A cinematic jewellery house built around raw amethyst. The opening should feel like entering a mineral formation, then settle into a precise black-and-violet product catalogue…",
+    briefPlaceholder: "A cARCKHÉtic jewellery house built around raw amethyst. The opening should feel like entering a mineral formation, then settle into a precise black-and-violet product catalogueâ€¦",
     button: "Build website",
     templates: [
       ["immersive", "Immersive", "Spatial motion and strong art direction"],
@@ -21,7 +21,7 @@ const CONFIG = {
     subhead: "Describe the argument and audience. Bench creates the designed PDF, editable HTML source, and a verified local archive.",
     titleLabel: "Document title",
     titlePlaceholder: "The State of Creative AI",
-    briefPlaceholder: "A 16-page field report for creative directors. Build a clear argument around the collapse of production cost, include an executive opening, four evidence chapters, and a practical closing playbook…",
+    briefPlaceholder: "A 16-page field report for creative directors. Build a clear argument around the collapse of production cost, include an executive opening, four evidence chapters, and a practical closing playbookâ€¦",
     button: "Create document",
     templates: [
       ["editorial-report", "Editorial report", "Art-book pacing with substantive analysis"],
@@ -177,7 +177,7 @@ export default function CreativeStudio({ kind }) {
               <button type="button" className={reasoning === "medium" ? "active" : ""} onClick={() => setReasoning("medium")}>Considered</button>
             </div>
             <button type="button" className="creative-primary" onClick={build} disabled={submitting || Boolean(active) || !title.trim() || prompt.trim().length < 20}>
-              {submitting ? "Starting…" : active ? "Build in progress" : config.button}
+              {submitting ? "Startingâ€¦" : active ? "Build in progress" : config.button}
             </button>
           </div>
           {error && <p className="creative-error" role="alert">{error}</p>}
@@ -196,7 +196,7 @@ export default function CreativeStudio({ kind }) {
             <span>Craft reference</span>
             <strong>{reference?.name ?? (kind === "website" ? "Local website reference" : "Local document reference")}</strong>
             <p>{reference?.description}</p>
-            {reference?.preview_url && <a href={reference.preview_url} target="_blank" rel="noreferrer">Open reference ↗</a>}
+            {reference?.preview_url && <a href={reference.preview_url} target="_blank" rel="noreferrer">Open reference â†—</a>}
           </div>
         </aside>
       </div>
@@ -209,8 +209,8 @@ export default function CreativeStudio({ kind }) {
             <span className="project-library-kicker">Completed work</span>
             <h2>{kind === "website" ? "Your websites" : "Your documents"}</h2>
           </div>
-          <span>{loadingProjects ? "Loading…" : libraryError ? "Archive offline" : kind === "website"
-            ? `${completed.length} generated${reference?.preview_url ? " · 1 reference" : ""}`
+          <span>{loadingProjects ? "Loadingâ€¦" : libraryError ? "Archive offline" : kind === "website"
+            ? `${completed.length} generated${reference?.preview_url ? " Â· 1 reference" : ""}`
             : `${completed.length} PDFs`}</span>
         </div>
         {libraryError ? (
@@ -238,7 +238,7 @@ export default function CreativeStudio({ kind }) {
             <div>
               {history.map((project) => (
                 <article key={project.id}>
-                  <div><strong>{project.title}</strong><span>{project.status} · {relativeTime(project.updated_at)}</span></div>
+                  <div><strong>{project.title}</strong><span>{project.status} Â· {relativeTime(project.updated_at)}</span></div>
                   {project.error && <p>{project.error}</p>}
                 </article>
               ))}
@@ -250,7 +250,7 @@ export default function CreativeStudio({ kind }) {
   );
 }
 
-// Uma build que falhou ainda deixa coisa em disco — e as vezes quase tudo. Some-la
+// Uma build que falhou ainda deixa coisa em disco â€” e as vezes quase tudo. Some-la
 // numa lista recolhida joga fora trabalho ja feito (e, num provedor pago, ja pago).
 // Aqui o motivo real aparece inteiro e cada arquivo pode ser aberto e editado.
 // Painel de arquivos + editor. Serve tanto para build concluida quanto para
@@ -278,7 +278,7 @@ function ProjectFiles({ project, onRevise, onRevert }) {
   }
 
   async function saveFile() {
-    setStatus("Saving…");
+    setStatus("Savingâ€¦");
     try {
       const r = await fetch(`/api/projects/${project.id}/file`, {
         method: "PUT",
@@ -312,7 +312,7 @@ function ProjectFiles({ project, onRevise, onRevert }) {
           />
           <div className="project-revise-actions">
             <button type="button" className="project-revise-send" onClick={revise} disabled={sending || instruction.trim().length < 4}>
-              {sending ? "Sending…" : "Apply change"}
+              {sending ? "Sendingâ€¦" : "Apply change"}
             </button>
             {project.snapshots?.length > 0 && onRevert && (
               <button type="button" onClick={() => onRevert(project.id)} title={`Back to the state from ${relativeTime(project.snapshots[0].at)}`}>
@@ -323,7 +323,7 @@ function ProjectFiles({ project, onRevise, onRevert }) {
           </div>
         </div>
       )}
-            {!produced.length && <p className="modes-hint">No files were produced — the build stopped before writing.</p>}
+            {!produced.length && <p className="modes-hint">No files were produced â€” the build stopped before writing.</p>}
             {produced.map((f) => (
               <button type="button" key={f.name} className="project-file" onClick={() => openFile(f)} disabled={!f.editable}>
                 <b>{f.name}</b><small>{(f.size_bytes / 1024).toFixed(1)} kB</small>
@@ -375,7 +375,7 @@ function FailedCard({ project, onDelete, onRevise, onRevert }) {
             {open ? "Hide files" : `Files (${produced.length})`}
           </button>
           {produced.some((f) => /index\.html?$/i.test(f.name)) && (
-            <a className="project-open" href={`/projects/${project.id}/index.html`} target="_blank" rel="noreferrer">Open anyway ↗</a>
+            <a className="project-open" href={`/projects/${project.id}/index.html`} target="_blank" rel="noreferrer">Open anyway â†—</a>
           )}
           {onDelete && <DeleteProject project={project} onDelete={onDelete} />}
         </div>
@@ -393,14 +393,14 @@ function DeleteProject({ project, onDelete }) {
   if (!confirming) return <button type="button" className="project-delete" onClick={() => setConfirming(true)}>Delete</button>;
   return (
     <span className="project-delete-confirm">
-      <span>Delete “{project.title}” and its files?</span>
+      <span>Delete â€œ{project.title}â€ and its files?</span>
       <button type="button" onClick={() => setConfirming(false)} disabled={busy}>Keep</button>
       <button
         type="button"
         className="danger"
         disabled={busy}
         onClick={async () => { setBusy(true); try { await onDelete(project.id); } finally { setBusy(false); } }}
-      >{busy ? "Deleting…" : "Delete"}</button>
+      >{busy ? "Deletingâ€¦" : "Delete"}</button>
     </span>
   );
 }
@@ -408,7 +408,7 @@ function DeleteProject({ project, onDelete }) {
 // A referencia de craft e um alvo de qualidade, nao um molde: o construtor pode
 // olhar para calibrar acabamento e e proibido de copiar marca, texto, estrutura
 // ou assets. Antes so dava para apontar por variavel de ambiente, o que exigia
-// editar arquivo e reiniciar — e por isso ficava vazia para sempre.
+// editar arquivo e reiniciar â€” e por isso ficava vazia para sempre.
 function ReferenceConfig({ kind, reference, onSaved }) {
   const [open, setOpen] = useState(false);
   const [path, setPath] = useState("");
@@ -454,12 +454,12 @@ function ReferenceConfig({ kind, reference, onSaved }) {
           </label>
           {kind === "website" && (
             <label>
-              <span>Preview URL (optional — only used to render the panel above)</span>
+              <span>Preview URL (optional â€” only used to render the panel above)</span>
               <input value={url} placeholder="http://localhost:5300/" onChange={(e) => setUrl(e.target.value)} />
             </label>
           )}
           <div className="reference-config-actions">
-            <button type="button" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save"}</button>
+            <button type="button" onClick={save} disabled={saving}>{saving ? "Savingâ€¦" : "Save"}</button>
             <button type="button" onClick={() => { setPath(""); setUrl(""); }}>Clear</button>
             {status && <span>{status}</span>}
           </div>

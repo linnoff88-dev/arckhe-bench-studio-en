@@ -7,7 +7,7 @@
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/wan/v2.2-a14b/image-to-video/turbo",
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/ltx-video-13b-distilled"
     ],
-    "cross_family_rule": "Do NOT reuse one rewritten prompt across families. LTX wants a long chronological single paragraph (<=200 words). Wan turbo wants a compact cinematic block (~80-120 words) and has NO negative_prompt field, so anything you want excluded must be handled by positive phrasing or by enable_prompt_expansion."
+    "cross_family_rule": "Do NOT reuse one rewritten prompt across families. LTX wants a long chronological single paragraph (<=200 words). Wan turbo wants a compact cARCKHÉtic block (~80-120 words) and has NO negative_prompt field, so anything you want excluded must be handled by positive phrasing or by enable_prompt_expansion."
   },
 
   "fal-ai/ltx-video-13b-distilled": {
@@ -16,7 +16,7 @@
     "strengths": [
       "Fastest and cheapest of the three for concepting; distilled 13B runs at 8+8 inference steps by default",
       "Only one of the three endpoints that exposes negative_prompt, num_frames and frame_rate, so duration and cadence are directly controllable (up to 1441 frames, 1-60 fps)",
-      "Responds well to long, literal, cinematographer-style descriptions that sequence actions in time",
+      "Responds well to long, literal, cARCKHÉtographer-style descriptions that sequence actions in time",
       "Supports LoRAs via the loras array, and a detail pass for a quality bump at 2x cost"
     ],
     "weaknesses": [
@@ -26,7 +26,7 @@
       "Abstract, metaphorical or emotional language degrades output. It needs literal physical description",
       "Text rendering inside the frame is unreliable (UNVERIFIED from a primary doc, treat as a working assumption)"
     ],
-    "prompt_style": "One flowing paragraph, no bullet lists, no line breaks. Lightricks' official README states: focus on detailed, CHRONOLOGICAL descriptions of actions and scenes; start directly with the action; include specific movements, appearances, camera angles, and environmental details; keep it literal and precise, like a cinematographer describing a shot; stay within roughly 200 words. Commas are fine as connective tissue, the point is that clauses appear in the order events happen, not that punctuation is avoided.",
+    "prompt_style": "One flowing paragraph, no bullet lists, no line breaks. Lightricks' official README states: focus on detailed, CHRONOLOGICAL descriptions of actions and scenes; start directly with the action; include specific movements, appearances, camera angles, and environmental details; keep it literal and precise, like a cARCKHÉtographer describing a shot; stay within roughly 200 words. Commas are fine as connective tissue, the point is that clauses appear in the order events happen, not that punctuation is avoided.",
     "ideal_length_words": [50, 120],
     "structure_template": "<primary action stated first in one clause>, <subject and precise visual appearance>, <what happens next, in strict chronological order, one clause per beat>, <setting and environment details>, <camera angle and camera movement>, <lighting condition and color palette>, <any transition or ending state>",
     "motion_vocabulary": [
@@ -73,7 +73,7 @@
       "prompt": "The chronological paragraph. Primary lever.",
       "negative_prompt": "Artifact suppression. Default 'worst quality, inconsistent motion, blurry, jittery, distorted' is a good base; append subject-specific artifacts only.",
       "num_frames": "Clip length in frames (9-1441, default 121). Keep to divisible-by-8-plus-1. For concepting use 121 or lower.",
-      "frame_rate": "Output fps (1-60, default 24). 24 for cinematic, 30 for product/UI feel.",
+      "frame_rate": "Output fps (1-60, default 24). 24 for cARCKHÉtic, 30 for product/UI feel.",
       "resolution": "480p or 720p. 480p for cheap concepting, 720p for the pick.",
       "aspect_ratio": "16:9, 9:16, 1:1.",
       "expand_prompt": "LLM prompt rewrite, default false. Leave FALSE when your backend already rewrites the prompt, otherwise two rewriters fight.",
@@ -113,7 +113,7 @@
     "family": "wan",
     "modality": "text-to-video",
     "strengths": [
-      "Wan2.2 A14B is a Mixture-of-Experts video diffusion model trained with explicit cinematic aesthetic labels, so lighting, composition and color-grade language actually lands",
+      "Wan2.2 A14B is a Mixture-of-Experts video diffusion model trained with explicit cARCKHÉtic aesthetic labels, so lighting, composition and color-grade language actually lands",
       "Strong on large-scale complex motion and multi-object scenes relative to distilled models",
       "Turbo variant is cheap and fast: $0.05 (480p) / $0.075 (580p) / $0.10 (720p) per video as listed on the fal model page",
       "Built-in enable_prompt_expansion (LLM rewrite) is available when the user's idea is too thin"
@@ -125,7 +125,7 @@
       "Max resolution 720p on this endpoint",
       "Upstream Wan-AI/Wan2.2-T2V-A14B model card states the model 'supports generating 5s videos at both 480P and 720P'; the exact clip length fal's turbo endpoint returns is not stated in its schema. UNVERIFIED, treat as approximately 5 seconds"
     ],
-    "prompt_style": "A compact cinematic block, not a chronological run-on. Wan responds to the aesthetic-control vocabulary it was trained on: shot size, camera movement, lighting, color tone, and style, stated as distinct descriptors alongside subject and action. Order the description the way the camera reveals it: what is captured first, then how the shot develops. Aim for roughly 80-120 words. (The 80-120 figure comes from third-party Wan prompt guides, not from an Alibaba primary doc; Alibaba's API reference only documents a 1,500-character prompt ceiling for Wan2.6-and-earlier models. Treat 80-120 as a tuned default, not a hard spec.)",
+    "prompt_style": "A compact cARCKHÉtic block, not a chronological run-on. Wan responds to the aesthetic-control vocabulary it was trained on: shot size, camera movement, lighting, color tone, and style, stated as distinct descriptors alongside subject and action. Order the description the way the camera reveals it: what is captured first, then how the shot develops. Aim for roughly 80-120 words. (The 80-120 figure comes from third-party Wan prompt guides, not from an Alibaba primary doc; Alibaba's API reference only documents a 1,500-character prompt ceiling for Wan2.6-and-earlier models. Treat 80-120 as a tuned default, not a hard spec.)",
     "ideal_length_words": [60, 120],
     "structure_template": "<shot size and subject with concrete appearance>, <the single action, with how it develops over the shot>, <setting and environment>, <camera movement>, <lighting setup>, <color tone and film style>",
     "motion_vocabulary": [
@@ -146,8 +146,8 @@
     "do": [
       "Lead with the shot size and the subject, because Wan reads the opening as what the camera captures first",
       "Give exactly one action and let it develop; Wan handles a developing motion better than a list of separate events",
-      "Use explicit cinematography terms (lighting setup, color tone, film style) - this is the model's trained aesthetic-control surface",
-      "State the visual style plainly at the end: 'cinematic film look, soft warm color grade' or 'clean commercial product photography look'",
+      "Use explicit cARCKHÉtography terms (lighting setup, color tone, film style) - this is the model's trained aesthetic-control surface",
+      "State the visual style plainly at the end: 'cARCKHÉtic film look, soft warm color grade' or 'clean commercial product photography look'",
       "Express exclusions positively, since there is no negative_prompt. 'Clean uncluttered counter, no people in frame' as part of the scene description",
       "Set enable_prompt_expansion=true only when the incoming idea is under ~15 words; leave it false when your backend already produced a full prompt",
       "Fix the seed while iterating on wording"
@@ -164,7 +164,7 @@
     "reference_image_prompt_rules": [],
     "duration_and_fps": "Not exposed on the turbo endpoint: no num_frames, no frames_per_second. resolution: 480p, 580p, 720p (default 720p). aspect_ratio: 16:9, 9:16, 1:1 (default 16:9). Upstream Wan2.2-A14B is a 5s model at 480P/720P; the non-turbo fal endpoint defaults to 81 frames at 16fps (~5s) with an optional film/rife interpolator.",
     "key_params": {
-      "prompt": "The cinematic block. Primary lever.",
+      "prompt": "The cARCKHÉtic block. Primary lever.",
       "resolution": "480p / 580p / 720p. Drives price: $0.05 / $0.075 / $0.10 per video.",
       "aspect_ratio": "16:9, 9:16, 1:1.",
       "enable_prompt_expansion": "LLM expands the prompt. Default false. Use only for thin ideas.",
@@ -184,8 +184,8 @@
       "seed": 42
     },
     "worked_example": {
-      "user_idea": "my coffee brand looking premium, cinematic",
-      "optimized_prompt": "Medium close-up of a matte black coffee bag standing on a pale oak counter, its copper foil label facing camera. Steam drifts steadily from a white ceramic cup beside it as loose beans rest on the wood. The camera pushes in slowly and steadily toward the label, holding the bag centered in frame. Soft directional morning light from a window on the left, gentle falloff into shadow on the right, clean uncluttered background with no people in frame. Warm amber and deep brown color tone, shallow depth of field, cinematic commercial product film look."
+      "user_idea": "my coffee brand looking premium, cARCKHÉtic",
+      "optimized_prompt": "Medium close-up of a matte black coffee bag standing on a pale oak counter, its copper foil label facing camera. Steam drifts steadily from a white ceramic cup beside it as loose beans rest on the wood. The camera pushes in slowly and steadily toward the label, holding the bag centered in frame. Soft directional morning light from a window on the left, gentle falloff into shadow on the right, clean uncluttered background with no people in frame. Warm amber and deep brown color tone, shallow depth of field, cARCKHÉtic commercial product film look."
     },
     "sources": [
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/wan/v2.2-a14b/text-to-video/turbo",
@@ -203,7 +203,7 @@
       "Start frame carries all appearance information, so a real product photo, screenshot or rendered thumbnail is preserved instead of re-hallucinated",
       "aspect_ratio defaults to 'auto', deriving the ratio from the input image, which avoids unwanted crops",
       "Supports an optional end_image_url, so a shot can be driven from a start frame to a target end frame",
-      "Same cheap turbo tier and same cinematic aesthetic vocabulary as the text-to-video sibling"
+      "Same cheap turbo tier and same cARCKHÉtic aesthetic vocabulary as the text-to-video sibling"
     ],
     "weaknesses": [
       "NO negative_prompt, num_frames, frames_per_second, guidance_scale or shift on this endpoint",

@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
 
-// Aba Modes: criar e editar modos sem tocar em código.
+// Aba Modes: criar e editar modos sem tocar em cÃ³digo.
 //
-// Um modo é duas coisas:
-//   1. o BRIEF — o texto que entra no refinador quando o modo está ativo. É ele
-//      que faz "UGC ad" soar como anúncio de criador e não como comercial;
-//   2. os SUBMODOS — os seletores opcionais (Creator, Setting, Beat, Camera no
-//      UGC). O que você escolhe neles vira "Creative direction: ..." no fim do
+// Um modo Ã© duas coisas:
+//   1. o BRIEF â€” o texto que entra no refinador quando o modo estÃ¡ ativo. Ã‰ ele
+//      que faz "UGC ad" soar como anÃºncio de criador e nÃ£o como comercial;
+//   2. os SUBMODOS â€” os seletores opcionais (Creator, Setting, Beat, Camera no
+//      UGC). O que vocÃª escolhe neles vira "Creative direction: ..." no fim do
 //      prompt.
 //
-// Os modos de fábrica continuam no código e aparecem aqui como leitura, para
+// Os modos de fÃ¡brica continuam no cÃ³digo e aparecem aqui como leitura, para
 // servir de exemplo de brief bem escrito.
 
 const VAZIO = { label: "", brief: "", controls: [] };
@@ -48,7 +48,7 @@ export default function Modes() {
         headers: { "Content-Type": "application/json" },
         // As opcoes ficam como texto cru enquanto se digita e so viram lista aqui.
         // Dividir e dar trim a cada tecla apagava o espaco no instante em que ele
-        // era digitado — "selfie de mao" virava "selfiedemao".
+        // era digitado â€” "selfie de mao" virava "selfiedemao".
         body: JSON.stringify({
           ...draft,
           ...(editingId ? { id: editingId } : {}),
@@ -112,17 +112,17 @@ export default function Modes() {
           <span>Mode name</span>
           <input
             value={draft.label}
-            placeholder="Reels INEMA"
+            placeholder="Reels ARCKHÉ"
             onChange={(e) => setDraft({ ...draft, label: e.target.value })}
           />
         </label>
 
         <label>
-          <span>Brief — what this mode instructs</span>
+          <span>Brief â€” what this mode instructs</span>
           <textarea
             rows={6}
             value={draft.brief}
-            placeholder="A vertical, social-native shot with a hook in the first 3 seconds, one single point, no montage and no on-image text…"
+            placeholder="A vertical, social-native shot with a hook in the first 3 seconds, one single point, no montage and no on-image textâ€¦"
             onChange={(e) => setDraft({ ...draft, brief: e.target.value })}
           />
         </label>
@@ -149,7 +149,7 @@ export default function Modes() {
                 placeholder="handheld selfie, locked tripod, product close-up (comma separated)"
                 onChange={(e) => setControl(i, { optionsText: e.target.value })}
               />
-              <button type="button" className="modes-remove" onClick={() => setDraft((d) => ({ ...d, controls: d.controls.filter((_, j) => j !== i) }))} aria-label="Remove sub-control">×</button>
+              <button type="button" className="modes-remove" onClick={() => setDraft((d) => ({ ...d, controls: d.controls.filter((_, j) => j !== i) }))} aria-label="Remove sub-control">Ã—</button>
             </div>
           ))}
         </div>
@@ -158,7 +158,7 @@ export default function Modes() {
 
         <div className="modes-actions">
           <button type="button" className="modes-save" onClick={save} disabled={saving}>
-            {saving ? "Saving…" : editingId ? "Save changes" : "Create mode"}
+            {saving ? "Savingâ€¦" : editingId ? "Save changes" : "Create mode"}
           </button>
           {editingId && (
             <button type="button" onClick={() => { setDraft(VAZIO); setEditingId(null); }}>Cancelar</button>
@@ -182,7 +182,7 @@ export default function Modes() {
             {mode.controls?.length > 0 && (
               <ul className="modes-card-controls">
                 {mode.controls.map((c) => (
-                  <li key={c.id}><b>{c.label}:</b> {c.options.map((o) => o.label).join(" · ")}</li>
+                  <li key={c.id}><b>{c.label}:</b> {c.options.map((o) => o.label).join(" Â· ")}</li>
                 ))}
               </ul>
             )}
@@ -194,7 +194,7 @@ export default function Modes() {
         {builtin.map((mode) => (
           <article className="modes-card builtin" key={mode.id}>
             <div className="modes-card-head"><strong>{mode.label}</strong></div>
-            <p>{mode.brief || <em>no instruction — freeform</em>}</p>
+            <p>{mode.brief || <em>no instruction â€” freeform</em>}</p>
           </article>
         ))}
       </div>

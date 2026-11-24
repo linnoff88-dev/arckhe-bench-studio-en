@@ -25,9 +25,9 @@
       "`acceleration: high` and `use_turbo` trade text fidelity for speed (fal's own schema says high acceleration is 'recommended for text-free images')",
       "Default guidance_scale is low (2.5); under-specified prompts drift"
     ],
-    "prompt_style": "Write one dense descriptive paragraph in natural language, subject first, then style, then composition, then lighting, then camera/technical detail. Qwen responds to long, specific, comma-chained description rather than keyword soup. Any words that must literally appear in the image go in straight double quotes, with the surface they sit on and their typographic treatment named right next to them. Finish with a short quality tag; the official example code appends ', Ultra HD, 4K, cinematic composition.' in English and ', 超清，4K，电影级构图.' in Chinese.",
+    "prompt_style": "Write one dense descriptive paragraph in natural language, subject first, then style, then composition, then lighting, then camera/technical detail. Qwen responds to long, specific, comma-chained description rather than keyword soup. Any words that must literally appear in the image go in straight double quotes, with the surface they sit on and their typographic treatment named right next to them. Finish with a short quality tag; the official example code appends ', Ultra HD, 4K, cARCKHÉtic composition.' in English and ', è¶…æ¸…ï¼Œ4Kï¼Œç”µå½±çº§æž„å›¾.' in Chinese.",
     "ideal_length_words": [40, 120],
-    "structure_template": "[subject and its defining attributes], [medium/style e.g. product photography, flat vector poster], [composition and framing], [the exact copy: the headline reads \"EXACT WORDS\" in <weight/case/typeface family> on <surface>, positioned <where>], [color palette], [lighting], [lens/technical detail], Ultra HD, 4K, cinematic composition.",
+    "structure_template": "[subject and its defining attributes], [medium/style e.g. product photography, flat vector poster], [composition and framing], [the exact copy: the headline reads \"EXACT WORDS\" in <weight/case/typeface family> on <surface>, positioned <where>], [color palette], [lighting], [lens/technical detail], Ultra HD, 4K, cARCKHÉtic composition.",
     "do": [
       "Put every literal string in double quotes, one quoted string per text element",
       "Name the surface the text sits on (banner, label, phone screen, wall) and its position in frame",
@@ -73,7 +73,7 @@
     },
     "worked_example": {
       "user_idea": "instagram ad for my cold brew coffee brand",
-      "optimized_prompt": "A tall matte-black cold brew coffee can standing on a wet slate slab, condensation beading down the aluminium, studio product photography, centered square composition with generous empty space in the upper third, the headline reads \"BREWED COLD. HITS HARD.\" in bold condensed all-caps sans-serif set across the top of the frame in cream white, and a small badge on the can reads \"18H STEEP\" in thin uppercase letterforms, palette of deep charcoal, cream and burnt amber, hard directional key light from the upper left with a soft fill and a crisp specular edge on the can, shot on 85mm macro with shallow depth of field, Ultra HD, 4K, cinematic composition.",
+      "optimized_prompt": "A tall matte-black cold brew coffee can standing on a wet slate slab, condensation beading down the aluminium, studio product photography, centered square composition with generous empty space in the upper third, the headline reads \"BREWED COLD. HITS HARD.\" in bold condensed all-caps sans-serif set across the top of the frame in cream white, and a small badge on the can reads \"18H STEEP\" in thin uppercase letterforms, palette of deep charcoal, cream and burnt amber, hard directional key light from the upper left with a soft fill and a crisp specular edge on the can, shot on 85mm macro with shallow depth of field, Ultra HD, 4K, cARCKHÉtic composition.",
       "suggested_negative_prompt": "blurry text, misspelled text, distorted letters, warped can, watermark, logo artifacts, cluttered background"
     },
     "sources": [
@@ -168,7 +168,7 @@
     "strengths": [
       "Native high resolution, 1K to 4K, with reported ~1.8s for a 2K image; the fastest path to a large, finished-looking frame",
       "Very strong prompt following and aesthetics; ByteDance reports top internal Elo across prompt-following, aesthetics and text-rendering in text-to-image",
-      "Handles cinematic, editorial and commercial photography language natively (lens, lighting, grade)",
+      "Handles cARCKHÉtic, editorial and commercial photography language natively (lens, lighting, grade)",
       "Can emit up to 6 varied generations per call via max_images"
     ],
     "weaknesses": [

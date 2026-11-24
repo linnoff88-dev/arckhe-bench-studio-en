@@ -61,7 +61,7 @@
     },
     "worked_example": {
       "user_idea": "a cool poster for my coffee brand called Ember",
-      "optimized_prompt": "A matte black coffee bag standing on a scorched oak plank, the wordmark \"EMBER\" printed large across the front in a bold condensed sans-serif in #E8603C, with smaller \"SINGLE ORIGIN · DARK ROAST\" set beneath it in thin white uppercase letterspacing. Hard low side light rakes across the bag, catching the paper grain and throwing a long shadow to the right, faint smoke drifting through the beam. Studio product photography, shot on Hasselblad X2D with a 100mm lens at f/4, deep charcoal seamless backdrop, centered composition with generous negative space above."
+      "optimized_prompt": "A matte black coffee bag standing on a scorched oak plank, the wordmark \"EMBER\" printed large across the front in a bold condensed sans-serif in #E8603C, with smaller \"SINGLE ORIGIN Â· DARK ROAST\" set beneath it in thin white uppercase letterspacing. Hard low side light rakes across the bag, catching the paper grain and throwing a long shadow to the right, faint smoke drifting through the beam. Studio product photography, shot on Hasselblad X2D with a 100mm lens at f/4, deep charcoal seamless backdrop, centered composition with generous negative space above."
     },
     "sources": [
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/flux-2-pro",
@@ -212,7 +212,7 @@
     },
     "worked_example": {
       "user_idea": "put my coffee bag photo on a marble counter in morning light, don't change the bag",
-      "optimized_prompt": "Place the coffee bag from image 1 upright on a honed white marble counter in a bright morning kitchen, soft daylight entering from a window on the left, a soft shadow falling to the right and a shallow out-of-focus kitchen behind. The bag stays identical to image 1 in shape, proportions, seam placement and surface finish, and all printed artwork is reproduced exactly: the wordmark reads \"EMBER\" in bold condensed all-caps sans-serif in #E8603C, with \"SINGLE ORIGIN · DARK ROAST\" beneath it in thin white uppercase, on the same matte black body in #1A1A1A. Only the environment and lighting change; relight the bag naturally for the new scene while keeping every letterform, color and label position as in image 1."
+      "optimized_prompt": "Place the coffee bag from image 1 upright on a honed white marble counter in a bright morning kitchen, soft daylight entering from a window on the left, a soft shadow falling to the right and a shallow out-of-focus kitchen behind. The bag stays identical to image 1 in shape, proportions, seam placement and surface finish, and all printed artwork is reproduced exactly: the wordmark reads \"EMBER\" in bold condensed all-caps sans-serif in #E8603C, with \"SINGLE ORIGIN Â· DARK ROAST\" beneath it in thin white uppercase, on the same matte black body in #1A1A1A. Only the environment and lighting change; relight the bag naturally for the new scene while keeping every letterform, color and label position as in image 1."
     },
     "sources": [
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/flux-2-pro/edit",
@@ -230,7 +230,7 @@
       "Native synchronized audio generated as part of the clip, not bolted on: dialogue, ambience, effects and music, with lip sync across English, Chinese, Spanish, French, German, Japanese, Portuguese, Russian, Italian, Indonesian, Turkish, Hindi, Punjabi and more",
       "Long clips for a single generation: up to 20 seconds at 720p or 1080p",
       "Strong instruction following on physical events, material behavior and scene logic; BFL reports an internal text-to-video ELO of 1135",
-      "Reliable at single-event cinematic inserts: atmospheric light through a medium, wet reflections, viscous liquid macro, tactile contact and ignition, restrained noir",
+      "Reliable at single-event cARCKHÉtic inserts: atmospheric light through a medium, wet reflections, viscous liquid macro, tactile contact and ignition, restrained noir",
       "Can hold multiple shots and camera angles inside one coherent video when asked"
     ],
     "weaknesses": [
@@ -246,7 +246,7 @@
     "structure_template": "[Opening frame: composition, subject, setting, light] + [visible cause: the source and its contact point, in frame] + [physical response: direction, material behavior, restraint] + [payoff: one final state that reads as an edit point] + [camera contract: framing, angle, movement, focus] + [continuity contract: same set and geometry, one continuous take, no cuts or resets] + [audio intent, layer by layer: speech (quoted, speaker named) / effects tied to their cause / ambience / music / silence, and what leads the mix]",
     "do": [
       "Commit to one visible cause, one physical response, one payoff, all legible in the same frame",
-      "Run BFL's six-question concept test first: is it one standalone insert; is there one cause, response and payoff; are cause and effect close enough to read in one frame; does light, material, weather or reflection make it cinematic; is it interesting without exact text or sync; would an editor know where to use it",
+      "Run BFL's six-question concept test first: is it one standalone insert; is there one cause, response and payoff; are cause and effect close enough to read in one frame; does light, material, weather or reflection make it cARCKHÉtic; is it interesting without exact text or sync; would an editor know where to use it",
       "Prefer the proven lanes: light through fog, rain, steam or glass; disturbed and settling reflections; viscous macro (honey coiling, crema folding, caramel threading, butter browning); contact and ignition; restrained noir with a motivated event",
       "Give the reflection or the medium something specific to do ('the puddle reflection shatters into ribbons, then reassembles')",
       "Use draft mode / low-cost preview while the concept is unproven and judge the draft only on event legibility, composition, camera and continuity; softness is the draft trade-off",
@@ -314,7 +314,7 @@
       "https://fal.ai/models/blackforestlabs/flux-3/text-to-video",
       "https://bfl.ai/blog/flux-3-video",
       "https://bfl.ai/blog/flux-3",
-      "https://github.com/black-forest-labs/skills (flux-3-video, flux-3-cinematic-inserts + field-guide, flux-3-audio-dialogue, flux-3-generate)"
+      "https://github.com/black-forest-labs/skills (flux-3-video, flux-3-cARCKHÉtic-inserts + field-guide, flux-3-audio-dialogue, flux-3-generate)"
     ]
   }
 }

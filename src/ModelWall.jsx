@@ -20,10 +20,10 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk, 
   const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
 
-  // As opcoes saem do proprio catalogo, com contagem — provedor que voce nao tem
+  // As opcoes saem do proprio catalogo, com contagem â€” provedor que voce nao tem
   // nao ocupa espaco na barra.
   // Por provedor: quantos existem, quantos estao ligados e se a rota esta
-  // utilizavel. E a unidade natural de decisao — quase toda escolha aqui e
+  // utilizavel. E a unidade natural de decisao â€” quase toda escolha aqui e
   // "quero ou nao quero este provedor", nao modelo a modelo.
   const providerOptions = useMemo(() => {
     const acc = new Map();
@@ -52,7 +52,7 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk, 
   // "Gratuito" aqui e fato apurado, nao rotulo: provedor local ou provedor cujo
   // preco medido e zero. Serve para o atalho de ligar so o que nao cobra.
   // O recorte vale para TODOS os grupos, e e o mesmo conjunto que os atalhos de
-  // curadoria enxergam — senao "so os gratuitos" ignoraria o filtro na tela e a
+  // curadoria enxergam â€” senao "so os gratuitos" ignoraria o filtro na tela e a
   // pessoa veria um resultado diferente do que pediu.
   const matches = (m) =>
     (provider === "all" || m.provider === provider)
@@ -71,12 +71,12 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk, 
   const idsComClasse = (classe) => (catalog.models ?? []).filter((m) => m.cost_class === classe).map((m) => m.id);
   const freeIds = idsComClasse("free");
   const creditIds = idsComClasse("credits");
-  const localIds = (catalog.models ?? []).filter((m) => m.provider === "inemaimg").map((m) => m.id);
+  const localIds = (catalog.models ?? []).filter((m) => m.provider === "ARCKHÉimg").map((m) => m.id);
 
-  // Cada grupo é um INTERRUPTOR, não um "só isto": clicar em Free liga os
-  // gratuitos sem desligar o resto, e clicar de novo desliga só eles. O "só
-  // isto" de antes escondia uma segunda ação (desligar tudo mais) atrás de um
-  // rótulo que não a anunciava.
+  // Cada grupo Ã© um INTERRUPTOR, nÃ£o um "sÃ³ isto": clicar em Free liga os
+  // gratuitos sem desligar o resto, e clicar de novo desliga sÃ³ eles. O "sÃ³
+  // isto" de antes escondia uma segunda aÃ§Ã£o (desligar tudo mais) atrÃ¡s de um
+  // rÃ³tulo que nÃ£o a anunciava.
   const enabledIds = new Set((catalog.models ?? []).filter((m) => m.enabled !== false).map((m) => m.id));
   const allOn = (ids) => ids.length > 0 && ids.every((id) => enabledIds.has(id));
 
@@ -194,7 +194,7 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk, 
                 type="button"
                 className={allOn(freeIds) ? "on" : ""}
                 onClick={() => onToggle(freeIds, !allOn(freeIds))}
-                title={`${freeIds.length} models that cost nothing on your current plan — this reflects today's billing, not a permanent property`}
+                title={`${freeIds.length} models that cost nothing on your current plan â€” this reflects today's billing, not a permanent property`}
               >
                 No cost
               </button>
@@ -243,7 +243,7 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk, 
                 {onToggle && (
                   // Controle proprio, fora do botao do card: clicar aqui liga ou
                   // desliga e NUNCA navega. Antes isso vivia dentro do card e so
-                  // aparecia num "modo curadoria" — quem clicava num card
+                  // aparecia num "modo curadoria" â€” quem clicava num card
                   // querendo liga-lo era levado para a tela de criacao.
                   <button
                     type="button"
