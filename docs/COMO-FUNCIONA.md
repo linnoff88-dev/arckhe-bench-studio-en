@@ -1,313 +1,313 @@
-# Bench Studio â€” como funciona por dentro
+# Bench Studio ê¢â¬â como funciona por dentro
 
-Documento de referÃªncia. O `README.md` Ã© para instalar e usar; este Ã© para
-entender por que o sistema Ã© assim, e onde mexer quando precisar mudÃ¡-lo.
+Documento de referêÂªncia. O `README.md` êÂ© para instalar e usar; este êÂ© para
+entender por que o sistema êÂ© assim, e onde mexer quando precisar mudêÂ¡-lo.
 
-VersÃ£o descrita: **1.3.2**. MediÃ§Ãµes feitas em 2026-08-17.
+VersêÂ£o descrita: **1.3.2**. MediêÂ§êÂµes feitas em 2026-08-17.
 
 ---
 
-## 1. O que o sistema Ã©
+## 1. O que o sistema êÂ©
 
 Um agregador local. Ele guarda as suas chaves, conhece o formato que cada modelo
 espera, reescreve o seu pedido no estilo daquele modelo, envia, acompanha, baixa
 o arquivo e anota o custo.
 
-Nada disso Ã© difÃ­cil â€” e esse Ã© justamente o ponto. Ã‰ a camada pela qual os
-serviÃ§os de wrapper cobram assinatura.
+Nada disso êÂ© difêÂ­cil ê¢â¬â e esse êÂ© justamente o ponto. êâ° a camada pela qual os
+serviêÂ§os de wrapper cobram assinatura.
 
-**NÃ£o hÃ¡ nenhum LLM gerenciando o sistema.** Roteamento, catÃ¡logo, preÃ§o,
-disponibilidade, curadoria, retry e polling sÃ£o cÃ³digo determinÃ­stico. O modelo
-Ã© ferramenta contratada por tarefa, nunca gerente. Ã‰ por isso que o custo Ã©
-previsÃ­vel.
+**NêÂ£o hêÂ¡ nenhum LLM gerenciando o sistema.** Roteamento, catêÂ¡logo, preêÂ§o,
+disponibilidade, curadoria, retry e polling sêÂ£o cêÂ³digo determinêÂ­stico. O modelo
+êÂ© ferramenta contratada por tarefa, nunca gerente. êâ° por isso que o custo êÂ©
+previsêÂ­vel.
 
 ---
 
 ## 2. Anatomia: dois processos
 
-| Processo | O quÃª | Porta | Entrega |
+| Processo | O quêÂª | Porta | Entrega |
 |---|---|---|---|
-| **Vite** | servidor da interface | 5200 | HTML, CSS, JS â€” o molde vazio da tela |
-| **Express** | a API | 8787 | modelos, resultados, mÃ­dia, ledger, configuraÃ§Ã£o |
+| **Vite** | servidor da interface | 5200 | HTML, CSS, JS ê¢â¬â o molde vazio da tela |
+| **Express** | a API | 8787 | modelos, resultados, mêÂ­dia, ledger, configuraêÂ§êÂ£o |
 
-O navegador carrega a casca do Vite; a casca pergunta os dados Ã  API. O Vite
-repassa `/api`, `/media`, `/previews`, `/inputs` e `/projects` para a API, entÃ£o
+O navegador carrega a casca do Vite; a casca pergunta os dados êÂ  API. O Vite
+repassa `/api`, `/media`, `/previews`, `/inputs` e `/projects` para a API, entêÂ£o
 do ponto de vista do navegador tudo vem da 5200.
 
-Essa separaÃ§Ã£o tem consequÃªncia de seguranÃ§a â€” veja Â§8.
+Essa separaêÂ§êÂ£o tem consequêÂªncia de seguranêÂ§a ê¢â¬â veja êÂ§8.
 
 ---
 
 ## 3. A camada PROVIDERS
 
-O nÃºcleo nÃ£o sabe o que Ã© fal, Agnes ou Kling. Ele conhece **um contrato**, e
+O nêÂºcleo nêÂ£o sabe o que êÂ© fal, Agnes ou Kling. Ele conhece **um contrato**, e
 cada provedor o implementa:
 
 ```
-submit(modelId, params)  â†’ job
-poll(job)                â†’ { status, outputs }
-quote(modelId, params)   â†’ { value, unit }   // orÃ§amento antes de rodar
-actual(job)              â†’ custo real medido
-availability()           â†’ { available, reason, hint }
-accepts                  â†’ que formato de referÃªncia o provedor aceita
+submit(modelId, params)  ê¢â â job
+poll(job)                ê¢â â { status, outputs }
+quote(modelId, params)   ê¢â â { value, unit }   // orêÂ§amento antes de rodar
+actual(job)              ê¢â â custo real medido
+availability()           ê¢â â { available, reason, hint }
+accepts                  ê¢â â que formato de referêÂªncia o provedor aceita
 ```
 
 O modelo declara o backend pelo campo `provider` no registry. Ausente = `fal`,
-entÃ£o as 37 rotas originais continuaram funcionando sem alteraÃ§Ã£o no dia em que
+entêÂ£o as 37 rotas originais continuaram funcionando sem alteraêÂ§êÂ£o no dia em que
 a camada nasceu.
 
 **Os cinco provedores (73 modelos):**
 
-| Provedor | Modelos | CobranÃ§a | AutenticaÃ§Ã£o |
+| Provedor | Modelos | CobranêÂ§a | AutenticaêÂ§êÂ£o |
 |---|---|---|---|
-| fal.ai | 37 | dÃ³lar, preÃ§o ao vivo | `FAL_KEY` |
-| Kling | 26 | crÃ©ditos do plano | CLI oficial com OAuth |
+| fal.ai | 37 | dêÂ³lar, preêÂ§o ao vivo | `FAL_KEY` |
+| Kling | 26 | crêÂ©ditos do plano | CLI oficial com OAuth |
 | Agnes AI | 4 | zero | `AGNES_API_KEY` |
-| kie.ai | 4 | crÃ©ditos | `KIE_API_KEY` |
-| ARCKHÉimg | 2 | zero (local, sua GPU) | nenhuma |
+| kie.ai | 4 | crêÂ©ditos | `KIE_API_KEY` |
+| ARCKHêimg | 2 | zero (local, sua GPU) | nenhuma |
 
 ### Armadilhas medidas, por provedor
 
-**Agnes** â€” nÃ£o Ã© local: Ã© gateway em `apihub.agnes-ai.com`. Recusa portuguÃªs
-com HTTP 400 no filtro de conteÃºdo, entÃ£o o refino Ã© obrigatÃ³rio, nÃ£o enfeite.
-503 pede backoff; 429 pede recuo de 70s; o polling Ã© espaÃ§ado em 15s porque a
-prÃ³pria consulta de status tem limite de taxa. 400/404 na consulta significa job
-morto, nÃ£o "esperando". Teto de 2 referÃªncias.
+**Agnes** ê¢â¬â nêÂ£o êÂ© local: êÂ© gateway em `apihub.agnes-ai.com`. Recusa portuguêÂªs
+com HTTP 400 no filtro de conteêÂºdo, entêÂ£o o refino êÂ© obrigatêÂ³rio, nêÂ£o enfeite.
+503 pede backoff; 429 pede recuo de 70s; o polling êÂ© espaêÂ§ado em 15s porque a
+prêÂ³pria consulta de status tem limite de taxa. 400/404 na consulta significa job
+morto, nêÂ£o "esperando". Teto de 2 referêÂªncias.
 
-**kie.ai** â€” `createTask` + polling em `recordInfo` (o `getTask` de projetos
-antigos estÃ¡ aposentado e devolve 404). CÃ³digo 422 `recordInfo is null` nos
-primeiros segundos Ã© espera, nÃ£o falha. **HTTP 200 com cÃ³digo interno diferente
-de 200 Ã© recusa** â€” tratar sÃ³ o status HTTP deixaria a falha passar por sucesso.
-ReferÃªncia exige URL pÃºblica; data URI nÃ£o serve.
+**kie.ai** ê¢â¬â `createTask` + polling em `recordInfo` (o `getTask` de projetos
+antigos estêÂ¡ aposentado e devolve 404). CêÂ³digo 422 `recordInfo is null` nos
+primeiros segundos êÂ© espera, nêÂ£o falha. **HTTP 200 com cêÂ³digo interno diferente
+de 200 êÂ© recusa** ê¢â¬â tratar sêÂ³ o status HTTP deixaria a falha passar por sucesso.
+ReferêÂªncia exige URL pêÂºblica; data URI nêÂ£o serve.
 
-**Kling** â€” nÃ£o Ã© HTTP com chave: Ã© subprocesso autenticado por OAuth. O
-catÃ¡logo se gera sozinho a partir de `kling who_am_i`, que publica parÃ¢metros,
-defaults e valores aceitos de cada modelo. **Sem retry automÃ¡tico, de propÃ³sito**
-â€” a prÃ³pria ferramenta avisa que todo job Ã© cobrado e que nÃ£o se deve
-re-submeter. O CLI **trunca a saÃ­da em 65536 bytes** quando o stdout Ã© pipe
-(`who_am_i` tem 187 KB), entÃ£o toda captura passa por arquivo temporÃ¡rio.
+**Kling** ê¢â¬â nêÂ£o êÂ© HTTP com chave: êÂ© subprocesso autenticado por OAuth. O
+catêÂ¡logo se gera sozinho a partir de `kling who_am_i`, que publica parêÂ¢metros,
+defaults e valores aceitos de cada modelo. **Sem retry automêÂ¡tico, de propêÂ³sito**
+ê¢â¬â a prêÂ³pria ferramenta avisa que todo job êÂ© cobrado e que nêÂ£o se deve
+re-submeter. O CLI **trunca a saêÂ­da em 65536 bytes** quando o stdout êÂ© pipe
+(`who_am_i` tem 187 KB), entêÂ£o toda captura passa por arquivo temporêÂ¡rio.
 
-**ARCKHÉimg** â€” responde em base64, nÃ£o em URL. O adapter grava o PNG e devolve
-`local_path`; o espelhamento pula saÃ­das que jÃ¡ sÃ£o locais, senÃ£o o servidor
-baixaria de si mesmo. Faz hot-swap de modelo em memÃ³ria (~32 GB de VRAM), entÃ£o
-sÃ³ um modelo fica registrado. Seed vazia Ã© derivada do prompt, nÃ£o constante â€”
-com seed fixa, o retry devolveria a mesma imagem e seria ilusÃ£o de retry.
+**ARCKHêimg** ê¢â¬â responde em base64, nêÂ£o em URL. O adapter grava o PNG e devolve
+`local_path`; o espelhamento pula saêÂ­das que jêÂ¡ sêÂ£o locais, senêÂ£o o servidor
+baixaria de si mesmo. Faz hot-swap de modelo em memêÂ³ria (~32 GB de VRAM), entêÂ£o
+sêÂ³ um modelo fica registrado. Seed vazia êÂ© derivada do prompt, nêÂ£o constante ê¢â¬â
+com seed fixa, o retry devolveria a mesma imagem e seria ilusêÂ£o de retry.
 
-**fal** â€” o maior catÃ¡logo e o Ãºnico com preÃ§o ao vivo por modelo, lido dos
-schemas OpenAPI pÃºblicos.
+**fal** ê¢â¬â o maior catêÂ¡logo e o êÂºnico com preêÂ§o ao vivo por modelo, lido dos
+schemas OpenAPI pêÂºblicos.
 
 ### Modelos que existem em duas rotas
 
-Seis famÃ­lias aparecem por mais de um caminho (Veo, Nano Banana, gpt-image,
-gemini-image, Kling t2v/i2v). Ã‰ de propÃ³sito: **a mesma famÃ­lia por rotas
-diferentes tem contas e cobranÃ§as diferentes** â€” dÃ³lar ao vivo no fal contra
-crÃ©dito do plano no Kling. O rÃ³tulo carrega "via Kling" e a API expÃµe `provider`
-explicitamente, porque sem isso escolher a rota seria adivinhaÃ§Ã£o.
+Seis famêÂ­lias aparecem por mais de um caminho (Veo, Nano Banana, gpt-image,
+gemini-image, Kling t2v/i2v). êâ° de propêÂ³sito: **a mesma famêÂ­lia por rotas
+diferentes tem contas e cobranêÂ§as diferentes** ê¢â¬â dêÂ³lar ao vivo no fal contra
+crêÂ©dito do plano no Kling. O rêÂ³tulo carrega "via Kling" e a API expêÂµe `provider`
+explicitamente, porque sem isso escolher a rota seria adivinhaêÂ§êÂ£o.
 
 ---
 
-## 4. Custo: trÃªs unidades que nÃ£o se somam
+## 4. Custo: trêÂªs unidades que nêÂ£o se somam
 
-O ledger registra `cost` em dÃ³lar. CrÃ©dito de plano **nÃ£o Ã© convertido** em
-dÃ³lar, e nÃ£o hÃ¡ taxa publicada â€” inventar um nÃºmero corromperia o total gasto.
+O ledger registra `cost` em dêÂ³lar. CrêÂ©dito de plano **nêÂ£o êÂ© convertido** em
+dêÂ³lar, e nêÂ£o hêÂ¡ taxa publicada ê¢â¬â inventar um nêÂºmero corromperia o total gasto.
 
-A classe de custo de cada modelo Ã© **derivada do orÃ§amento que o adapter
+A classe de custo de cada modelo êÂ© **derivada do orêÂ§amento que o adapter
 declara**, nunca de uma lista de nomes na interface:
 
 | Classe | Significado | Medido hoje |
 |---|---|---|
-| `free` | custo zero agora | 6 (agnes 4, ARCKHÉimg 2) |
-| `credits` | consome crÃ©dito de um plano | 26 (kling) |
-| `paid` | cobra em dÃ³lar | 24 (fal 21, kie 3) |
-| `unknown` | sÃ³ dÃ¡ para saber depois de rodar | 17 (fal 16 por segundo de compute, kie 1) |
+| `free` | custo zero agora | 6 (agnes 4, ARCKHêimg 2) |
+| `credits` | consome crêÂ©dito de um plano | 26 (kling) |
+| `paid` | cobra em dêÂ³lar | 24 (fal 21, kie 3) |
+| `unknown` | sêÂ³ dêÂ¡ para saber depois de rodar | 17 (fal 16 por segundo de compute, kie 1) |
 
-"GrÃ¡tis" nÃ£o Ã© propriedade de um provedor â€” Ã© o que a conta cobra **hoje**. A
-Agnes pode passar a cobrar; o free tier do Gemini esgotou no meio de uma sessÃ£o
-de desenvolvimento. Se a cobranÃ§a mudar, muda no adapter e a tela acompanha.
+"GrêÂ¡tis" nêÂ£o êÂ© propriedade de um provedor ê¢â¬â êÂ© o que a conta cobra **hoje**. A
+Agnes pode passar a cobrar; o free tier do Gemini esgotou no meio de uma sessêÂ£o
+de desenvolvimento. Se a cobranêÂ§a mudar, muda no adapter e a tela acompanha.
 
-**Consumo real** Ã© medido, nÃ£o estimado: no kie pelo delta de saldo em
-`/chat/credit`, no Kling pelo delta de `kling account`, no fal pelo preÃ§o ao vivo.
+**Consumo real** êÂ© medido, nêÂ£o estimado: no kie pelo delta de saldo em
+`/chat/credit`, no Kling pelo delta de `kling account`, no fal pelo preêÂ§o ao vivo.
 
 ---
 
-## 5. Duas camadas no catÃ¡logo: disponibilidade e curadoria
+## 5. Duas camadas no catêÂ¡logo: disponibilidade e curadoria
 
-A separaÃ§Ã£o Ã© o ponto. Misturadas, um modelo some sem que ninguÃ©m saiba se foi
-falta de chave ou escolha â€” e aÃ­ nÃ£o dÃ¡ para agir.
+A separaêÂ§êÂ£o êÂ© o ponto. Misturadas, um modelo some sem que ninguêÂ©m saiba se foi
+falta de chave ou escolha ê¢â¬â e aêÂ­ nêÂ£o dêÂ¡ para agir.
 
-**Disponibilidade** Ã© fato, calculado, nunca gravado, com cache de 60s. Cada
+**Disponibilidade** êÂ© fato, calculado, nunca gravado, com cache de 60s. Cada
 adapter responde por si: fal/agnes/kie olham a chave, Kling olha a credencial do
-CLI, ARCKHÉimg pergunta ao `/health` do servidor local. Modelo indisponÃ­vel
-aparece cinza com o motivo e como resolver â€” **nÃ£o some**.
+CLI, ARCKHêimg pergunta ao `/health` do servidor local. Modelo indisponêÂ­vel
+aparece cinza com o motivo e como resolver ê¢â¬â **nêÂ£o some**.
 
-**Curadoria** Ã© preferÃªncia, em `data/catalog-prefs.json`, e guarda **sÃ³ as
-exceÃ§Ãµes** (os ids desligados). Assim o padrÃ£o Ã© "tudo que estÃ¡ disponÃ­vel
-aparece": quem clona abre um estÃºdio funcionando, e nÃ£o um catÃ¡logo vazio que
+**Curadoria** êÂ© preferêÂªncia, em `data/catalog-prefs.json`, e guarda **sêÂ³ as
+exceêÂ§êÂµes** (os ids desligados). Assim o padrêÂ£o êÂ© "tudo que estêÂ¡ disponêÂ­vel
+aparece": quem clona abre um estêÂºdio funcionando, e nêÂ£o um catêÂ¡logo vazio que
 parece quebrado. Modelo novo entra sozinho; apagar o arquivo volta ao estado de
-fÃ¡brica.
+fêÂ¡brica.
 
-Os dois estados tÃªm tratamento **oposto** na geraÃ§Ã£o:
+Os dois estados têÂªm tratamento **oposto** na geraêÂ§êÂ£o:
 
-- **sem chave** â†’ `/api/generate` recusa dizendo o que falta, porque falharia de
-  qualquer jeito, sÃ³ que mais tarde e com erro do provedor;
-- **desligado** â†’ some das listas mas **ainda gera** se pedido pelo id. Bloquear
+- **sem chave** ê¢â â `/api/generate` recusa dizendo o que falta, porque falharia de
+  qualquer jeito, sêÂ³ que mais tarde e com erro do provedor;
+- **desligado** ê¢â â some das listas mas **ainda gera** se pedido pelo id. Bloquear
   quebraria o Redo de um resultado antigo cujo modelo foi desligado depois.
-  Esconder Ã© curadoria, nÃ£o proibiÃ§Ã£o.
+  Esconder êÂ© curadoria, nêÂ£o proibiêÂ§êÂ£o.
 
-A curadoria vale nos trÃªs lugares onde um modelo Ã© escolhido: catÃ¡logo, seletor
+A curadoria vale nos trêÂªs lugares onde um modelo êÂ© escolhido: catêÂ¡logo, seletor
 do Create e MCP. Duas listas divergentes seriam duas verdades.
 
 ---
 
-## 6. Refino de prompt: uma corrente, nÃ£o um elo
+## 6. Refino de prompt: uma corrente, nêÂ£o um elo
 
-`gemini-3-flash-preview` â†’ `openrouter` â†’ `codex local`
+`gemini-3-flash-preview` ê¢â â `openrouter` ê¢â â `codex local`
 
-O refino traduz a ideia para inglÃªs e a reescreve no estilo que **aquele** modelo
-espera. Para a Agnes, ele Ã© o que impede o HTTP 400.
+O refino traduz a ideia para inglêÂªs e a reescreve no estilo que **aquele** modelo
+espera. Para a Agnes, ele êÂ© o que impede o HTTP 400.
 
-Com um Ãºnico reescritor, a cota dele derruba o estÃºdio inteiro â€” foi o que
-aconteceu: o free tier do Gemini bateu o limite diÃ¡rio e todos os modelos
-passaram a receber o prompt cru, em portuguÃªs. A resposta diz **quem assumiu**
-(`rewriter`) e **de quem caiu** (`fallback_from`), senÃ£o parece que o perfil do
+Com um êÂºnico reescritor, a cota dele derruba o estêÂºdio inteiro ê¢â¬â foi o que
+aconteceu: o free tier do Gemini bateu o limite diêÂ¡rio e todos os modelos
+passaram a receber o prompt cru, em portuguêÂªs. A resposta diz **quem assumiu**
+(`rewriter`) e **de quem caiu** (`fallback_from`), senêÂ£o parece que o perfil do
 modelo parou de funcionar.
 
-O Codex Ã© o Ãºltimo recurso porque jÃ¡ estÃ¡ instalado e autenticado para os
-workspaces de Website/Document: nÃ£o custa chave nova nem dinheiro novo, e roda
-sem rede e sem escrita em disco â€” Ã© sÃ³ texto.
+O Codex êÂ© o êÂºltimo recurso porque jêÂ¡ estêÂ¡ instalado e autenticado para os
+workspaces de Website/Document: nêÂ£o custa chave nova nem dinheiro novo, e roda
+sem rede e sem escrita em disco ê¢â¬â êÂ© sêÂ³ texto.
 
-**Perfis de refino** (64) ensinam o refinador o que cada famÃ­lia espera. O da
-Agnes, por exemplo, carrega regras medidas: saÃ­da sempre em inglÃªs, descritor de
-estilo sÃ³ com estÃ©tica (`fur`, `expressive eyes` injetam personagem em cena
+**Perfis de refino** (64) ensinam o refinador o que cada famêÂ­lia espera. O da
+Agnes, por exemplo, carrega regras medidas: saêÂ­da sempre em inglêÂªs, descritor de
+estilo sêÂ³ com estêÂ©tica (`fur`, `expressive eyes` injetam personagem em cena
 vazia), reafirmar o atributo do sujeito depois do estilo (o estilo sequestra:
 "futurista" prateou um esquilo ruivo), e contagem **sempre na forma positiva**,
-nomeando todas as partes duplicÃ¡veis de uma vez â€” `exactly one head` sozinho
+nomeando todas as partes duplicêÂ¡veis de uma vez ê¢â¬â `exactly one head` sozinho
 voltou com duas caudas.
 
 ---
 
 ## 7. Construtor de sites e documentos: agentes contra modelos
 
-O construtor nÃ£o Ã© "uma chamada de LLM": Ã© algo que **produz arquivos**. DaÃ­ duas
-famÃ­lias, e a diferenÃ§a importa:
+O construtor nêÂ£o êÂ© "uma chamada de LLM": êÂ© algo que **produz arquivos**. DaêÂ­ duas
+famêÂ­lias, e a diferenêÂ§a importa:
 
 **Agentes** (`codex`, `claude`) escrevem os arquivos eles mesmos, iterando, e se
 autocorrigem. O Codex depende do sandbox `bwrap`, bloqueado por AppArmor nesta
-mÃ¡quina (ver `apparmor-bwrap.md`); o Claude Code tem permissÃ£o prÃ³pria e nÃ£o
+mêÂ¡quina (ver `apparmor-bwrap.md`); o Claude Code tem permissêÂ£o prêÂ³pria e nêÂ£o
 depende dele.
 
-**Modelos** (`ollama` local, `openrouter`) sÃ³ devolvem texto â€” quem grava Ã© o
-servidor. Nenhum sandbox entra na jogada, entÃ£o funcionam em qualquer mÃ¡quina.
+**Modelos** (`ollama` local, `openrouter`) sêÂ³ devolvem texto ê¢â¬â quem grava êÂ© o
+servidor. Nenhum sandbox entra na jogada, entêÂ£o funcionam em qualquer mêÂ¡quina.
 
 **Pedir os arquivos em JSON falha.** Medido: o Qwen devolveu 18 mil caracteres e
-o parse morreu na posiÃ§Ã£o 5731. NÃ£o Ã© falha do modelo â€” escapar milhares de
-caracteres de HTML dentro de string JSON, sem errar uma vez, Ã© frÃ¡gil por
-construÃ§Ã£o. O formato Ã© delimitador de linha (`=== FILE: nome ===`), onde nada
+o parse morreu na posiêÂ§êÂ£o 5731. NêÂ£o êÂ© falha do modelo ê¢â¬â escapar milhares de
+caracteres de HTML dentro de string JSON, sem errar uma vez, êÂ© frêÂ¡gil por
+construêÂ§êÂ£o. O formato êÂ© delimitador de linha (`=== FILE: nome ===`), onde nada
 precisa ser escapado.
 
-**VerificaÃ§Ã£o de integridade:** depois de gravar, o motor lÃª o HTML e confere se
-todo arquivo local referenciado foi criado. Um modelo esqueceu o `app.js` em trÃªs
-builds seguidas, sempre referenciando-o â€” a pÃ¡gina abria com tÃ­tulo e conteÃºdo
-invisÃ­veis, porque o CSS deixava elementos em `opacity: 0` esperando o JS.
-Faltando arquivo, o motor faz **uma** rodada de conserto pedindo sÃ³ o que falta,
-com o HTML junto; se ainda faltar, falha dizendo o quÃª.
+**VerificaêÂ§êÂ£o de integridade:** depois de gravar, o motor lêÂª o HTML e confere se
+todo arquivo local referenciado foi criado. Um modelo esqueceu o `app.js` em trêÂªs
+builds seguidas, sempre referenciando-o ê¢â¬â a pêÂ¡gina abria com têÂ­tulo e conteêÂºdo
+invisêÂ­veis, porque o CSS deixava elementos em `opacity: 0` esperando o JS.
+Faltando arquivo, o motor faz **uma** rodada de conserto pedindo sêÂ³ o que falta,
+com o HTML junto; se ainda faltar, falha dizendo o quêÂª.
 
-**ReferÃªncia de acabamento:** um site ou PDF **seu** que o construtor pode
-inspecionar para calibrar o nÃ­vel de acabamento. Ele recebe um **resumo de
-design** (tokens, fontes, paleta ordenada por frequÃªncia, raios, pesos), nÃ£o o
-HTML cru. Medido: injetar 20 mil caracteres de referÃªncia ocupou ~99% do prompt e
-a saÃ­da **ignorou a referÃªncia por completo** â€” nÃ£o foi falta de capacidade, foi
-diluiÃ§Ã£o.
+**ReferêÂªncia de acabamento:** um site ou PDF **seu** que o construtor pode
+inspecionar para calibrar o nêÂ­vel de acabamento. Ele recebe um **resumo de
+design** (tokens, fontes, paleta ordenada por frequêÂªncia, raios, pesos), nêÂ£o o
+HTML cru. Medido: injetar 20 mil caracteres de referêÂªncia ocupou ~99% do prompt e
+a saêÂ­da **ignorou a referêÂªncia por completo** ê¢â¬â nêÂ£o foi falta de capacidade, foi
+diluiêÂ§êÂ£o.
 
 ---
 
-## 8. SeguranÃ§a
+## 8. SeguranêÂ§a
 
-### O que protege o quÃª
+### O que protege o quêÂª
 
 | Camada | Protege | Como |
 |---|---|---|
-| Chaves no servidor | suas credenciais | nunca vÃ£o ao navegador; a tela de Config mostra presenÃ§a, origem e 4 Ãºltimos caracteres |
-| Trava de loopback | gravaÃ§Ã£o de chave e senha | sÃ³ de quem estÃ¡ na mÃ¡quina, mesmo autenticado |
-| Senha (opcional) | API e arquivos gerados | hash scrypt, cookie httpOnly, sessÃ£o de 12h |
+| Chaves no servidor | suas credenciais | nunca vêÂ£o ao navegador; a tela de Config mostra presenêÂ§a, origem e 4 êÂºltimos caracteres |
+| Trava de loopback | gravaêÂ§êÂ£o de chave e senha | sêÂ³ de quem estêÂ¡ na mêÂ¡quina, mesmo autenticado |
+| Senha (opcional) | API e arquivos gerados | hash scrypt, cookie httpOnly, sessêÂ£o de 12h |
 
 ### A trava de loopback e o proxy
 
-Esta Ã© a sutileza que quase passou. A trava olha o socket â€” mas o navegador
-**nÃ£o fala com a API direto**: fala com o Vite, que repassa. Quem abre o socket Ã©
-o proxy, na mesma mÃ¡quina, entÃ£o olhar sÃ³ o socket faz **todo mundo parecer
-local**. Medido com o estÃºdio em `--lan`:
+Esta êÂ© a sutileza que quase passou. A trava olha o socket ê¢â¬â mas o navegador
+**nêÂ£o fala com a API direto**: fala com o Vite, que repassa. Quem abre o socket êÂ©
+o proxy, na mesma mêÂ¡quina, entêÂ£o olhar sêÂ³ o socket faz **todo mundo parecer
+local**. Medido com o estêÂºdio em `--lan`:
 
 ```
-http://192.168.1.172:5200/api/config â†’ writable = true    â† a porta que se usa
-http://192.168.1.172:8787/api/config â†’ writable = false   â† a porta que ninguÃ©m usa
+http://192.168.1.172:5200/api/config ê¢â â writable = true    ê¢â Â a porta que se usa
+http://192.168.1.172:8787/api/config ê¢â â writable = false   ê¢â Â a porta que ninguêÂ©m usa
 ```
 
-A correÃ§Ã£o tem duas metades: o Vite repassa a origem (`xfwd`), e a API sÃ³ aceita
-`X-Forwarded-For` **quando o socket jÃ¡ Ã© loopback**. Essa condiÃ§Ã£o Ã© o que torna
-o cabeÃ§alho confiÃ¡vel â€” quem vem de fora nÃ£o consegue abrir socket loopback, logo
-nÃ£o consegue forjar a origem. Aceitar o cabeÃ§alho sem essa guarda seria pior do
-que nÃ£o ter trava nenhuma.
+A correêÂ§êÂ£o tem duas metades: o Vite repassa a origem (`xfwd`), e a API sêÂ³ aceita
+`X-Forwarded-For` **quando o socket jêÂ¡ êÂ© loopback**. Essa condiêÂ§êÂ£o êÂ© o que torna
+o cabeêÂ§alho confiêÂ¡vel ê¢â¬â quem vem de fora nêÂ£o consegue abrir socket loopback, logo
+nêÂ£o consegue forjar a origem. Aceitar o cabeêÂ§alho sem essa guarda seria pior do
+que nêÂ£o ter trava nenhuma.
 
 ### A senha
 
-`BENCH_PASSWORD` vazia = sem senha, e Ã© assim que o estÃºdio vem. Falar com a
-prÃ³pria mÃ¡quina nÃ£o deveria pedir senha.
+`BENCH_PASSWORD` vazia = sem senha, e êÂ© assim que o estêÂºdio vem. Falar com a
+prêÂ³pria mêÂ¡quina nêÂ£o deveria pedir senha.
 
-Definida, ela protege a API e os estÃ¡ticos. Detalhes com o porquÃª:
+Definida, ela protege a API e os estêÂ¡ticos. Detalhes com o porquêÂª:
 
-- **Hash scrypt com sal.** Quem tem o `.env` pode *apagar* a senha (e o estÃºdio
-  abre), mas nÃ£o descobre qual era â€” o que importa se ela foi reusada em outro
+- **Hash scrypt com sal.** Quem tem o `.env` pode *apagar* a senha (e o estêÂºdio
+  abre), mas nêÂ£o descobre qual era ê¢â¬â o que importa se ela foi reusada em outro
   lugar.
-- **ComparaÃ§Ã£o em tempo constante.** `===` vaza, pelo tempo de resposta, quantos
+- **ComparaêÂ§êÂ£o em tempo constante.** `===` vaza, pelo tempo de resposta, quantos
   bytes iniciais bateram.
-- **Cookie `httpOnly` + `SameSite=Lax`.** Um XSS nÃ£o lÃª o cookie; outro site nÃ£o
-  usa a sua sessÃ£o por tabela. **Sem `Secure`**, de propÃ³sito: o estÃºdio roda em
-  http na rede local, e um cookie `Secure` simplesmente nÃ£o seria enviado.
+- **Cookie `httpOnly` + `SameSite=Lax`.** Um XSS nêÂ£o lêÂª o cookie; outro site nêÂ£o
+  usa a sua sessêÂ£o por tabela. **Sem `Secure`**, de propêÂ³sito: o estêÂºdio roda em
+  http na rede local, e um cookie `Secure` simplesmente nêÂ£o seria enviado.
 - **Atraso progressivo, sem bloqueio permanente.** Travar a conta deixaria o dono
-  do lado de fora da prÃ³pria mÃ¡quina.
-- **Trocar a senha vale na hora e derruba as sessÃµes abertas.** Esperar restart
-  deixaria aberta justamente a janela em que o estÃºdio estÃ¡ exposto; manter
-  sessÃµes antigas faria "trocar a senha" nÃ£o proteger de nada.
+  do lado de fora da prêÂ³pria mêÂ¡quina.
+- **Trocar a senha vale na hora e derruba as sessêÂµes abertas.** Esperar restart
+  deixaria aberta justamente a janela em que o estêÂºdio estêÂ¡ exposto; manter
+  sessêÂµes antigas faria "trocar a senha" nêÂ£o proteger de nada.
 
 **O limite honesto:** a senha protege a API. A casca da interface continua sendo
-servida a quem alcanÃ§a a porta â€” sem sessÃ£o ela nÃ£o mostra nada, mas a pessoa
-descobre que existe um Bench Studio ali. Esconder tambÃ©m a casca Ã© trabalho de
-proxy reverso (Caddy, nginx), nÃ£o deste processo.
+servida a quem alcanêÂ§a a porta ê¢â¬â sem sessêÂ£o ela nêÂ£o mostra nada, mas a pessoa
+descobre que existe um Bench Studio ali. Esconder tambêÂ©m a casca êÂ© trabalho de
+proxy reverso (Caddy, nginx), nêÂ£o deste processo.
 
-**RecuperaÃ§Ã£o:** apagar `BENCH_PASSWORD` do `.env` e reiniciar. NÃ£o hÃ¡
-recuperaÃ§Ã£o por e-mail, e isso Ã© uma propriedade: quem tem o arquivo jÃ¡ tem as
-chaves que estÃ£o nele, entÃ£o um mecanismo mais elaborado nÃ£o protegeria de nada.
+**RecuperaêÂ§êÂ£o:** apagar `BENCH_PASSWORD` do `.env` e reiniciar. NêÂ£o hêÂ¡
+recuperaêÂ§êÂ£o por e-mail, e isso êÂ© uma propriedade: quem tem o arquivo jêÂ¡ tem as
+chaves que estêÂ£o nele, entêÂ£o um mecanismo mais elaborado nêÂ£o protegeria de nada.
 
-### ConfiguraÃ§Ã£o: precedÃªncia
+### ConfiguraêÂ§êÂ£o: precedêÂªncia
 
 ```
-variÃ¡vel exportada no shell  >  .env do projeto  >  ~/.env
+variêÂ¡vel exportada no shell  >  .env do projeto  >  ~/.env
 ```
 
-A tela de Config diz de onde cada valor veio, e avisa quando uma gravaÃ§Ã£o seria
-**sombreada** por um export do shell â€” sem esse aviso, a tela diria "salvo" e o
+A tela de Config diz de onde cada valor veio, e avisa quando uma gravaêÂ§êÂ£o seria
+**sombreada** por um export do shell ê¢â¬â sem esse aviso, a tela diria "salvo" e o
 servidor continuaria usando o valor antigo.
 
 ---
 
-## 9. PersistÃªncia e arquivos
+## 9. PersistêÂªncia e arquivos
 
-SQLite (`node:sqlite`, sem dependÃªncia externa) em `data/bench.db`. Guarda
-geraÃ§Ãµes, ativos, gasto e projetos.
+SQLite (`node:sqlite`, sem dependêÂªncia externa) em `data/bench.db`. Guarda
+geraêÂ§êÂµes, ativos, gasto e projetos.
 
-**Toda mÃ­dia Ã© espelhada localmente, de propÃ³sito** â€” as URLs dos provedores
-expiram (24h no Kling, temporÃ¡rias na Agnes). Isso Ã© o que dimensiona o disco:
-~1,3 MB por imagem, 0,7â€“5 MB por vÃ­deo.
+**Toda mêÂ­dia êÂ© espelhada localmente, de propêÂ³sito** ê¢â¬â as URLs dos provedores
+expiram (24h no Kling, temporêÂ¡rias na Agnes). Isso êÂ© o que dimensiona o disco:
+~1,3 MB por imagem, 0,7ê¢â¬â5 MB por vêÂ­deo.
 
-`data/` tambÃ©m guarda `catalog-prefs.json` (curadoria), `modes.json` (seus modos),
-`settings.json` (referÃªncias e frequÃªncia de sync), `outputs/`, `previews/`,
+`data/` tambêÂ©m guarda `catalog-prefs.json` (curadoria), `modes.json` (seus modos),
+`settings.json` (referêÂªncias e frequêÂªncia de sync), `outputs/`, `previews/`,
 `inputs/` e `projects/`.
 
 Um recibo **nunca** carrega os bytes de um anexo: registra que houve anexo e
-qual. Antes de tratar isso, uma referÃªncia em data URI colocava 2 MB de base64 no
+qual. Antes de tratar isso, uma referêÂªncia em data URI colocava 2 MB de base64 no
 banco e o `/api/ledger` trafegava 8 MB a cada abertura da tela. Medido depois da
-correÃ§Ã£o: 8210 kB â†’ 98 kB.
+correêÂ§êÂ£o: 8210 kB ê¢â â 98 kB.
 
 ---
 
@@ -320,9 +320,9 @@ Medido com os 73 modelos carregados:
 | RAM | 274 MB (101 servidor + 173 Vite) |
 | Disco app + node_modules | 482 MB |
 | Disco de dados | 60 MB e crescendo |
-| CPU | ocioso quase sempre â€” quem gera sÃ£o as APIs remotas |
+| CPU | ocioso quase sempre ê¢â¬â quem gera sêÂ£o as APIs remotas |
 
-**O que dimensiona Ã© disco, nÃ£o CPU.**
+**O que dimensiona êÂ© disco, nêÂ£o CPU.**
 
 ---
 
@@ -330,24 +330,24 @@ Medido com os 73 modelos carregados:
 
 ```
 npm run test:contracts   # 30 testes: banco, API, contratos, config, auth
-npm run test:mcp         # o servidor MCP responde e expÃµe as ferramentas
+npm run test:mcp         # o servidor MCP responde e expêÂµe as ferramentas
 npm run test:e2e         # navegador de verdade (Playwright)
 ```
 
 O e2e exige `npx playwright install chromium` uma vez. Um teste depende de um
-modelo especÃ­fico estar ligado no catÃ¡logo, entÃ£o pode falhar conforme a sua
-curadoria â€” nÃ£o Ã© regressÃ£o.
+modelo especêÂ­fico estar ligado no catêÂ¡logo, entêÂ£o pode falhar conforme a sua
+curadoria ê¢â¬â nêÂ£o êÂ© regressêÂ£o.
 
 ---
 
 ## 12. Onde mexer
 
-| Queroâ€¦ | Arquivo |
+| Queroê¢â¬Â¦ | Arquivo |
 |---|---|
 | adicionar um provedor | `server/providers/` + registrar em `PROVIDERS` (server.mjs) |
-| mudar o refino de uma famÃ­lia | `server/profiles/` |
+| mudar o refino de uma famêÂ­lia | `server/profiles/` |
 | mudar o que a tela de Config conhece | `server/config_store.mjs` (`FIELDS`) |
 | mexer na senha | `server/auth.mjs` |
 | adicionar um motor de site/documento | `server/project_engines.mjs` (`ENGINES`) |
-| mudar o catÃ¡logo do fal | `server/catalog_sync.mjs`, `server/build_registry.mjs` |
-| mudar o catÃ¡logo do Kling | `node server/providers/kling_sync.mjs` |
+| mudar o catêÂ¡logo do fal | `server/catalog_sync.mjs`, `server/build_registry.mjs` |
+| mudar o catêÂ¡logo do Kling | `node server/providers/kling_sync.mjs` |

@@ -1,17 +1,17 @@
 {
   "_meta": {
     "researched": "2026-08-16",
-    "verification_policy": "Nada aqui veio da documentação oficial da Agnes. Tudo saiu de ~70 chamadas reais medidas em ~/projetos/videos-agnes/README.md e ~/projetos/agnes-nei/NOTAS-API.md, mais uma sonda direta contra a API viva em 2026-08-16 que corrigiu o parâmetro `mode`. Onde a doc e a prática divergem, vale a prática.",
-    "hard_constraint": "A API recusa prompt em português com HTTP 400 (filtro de conteúdo) mesmo em conteúdo perfeitamente legítimo — 'usar um galho como alavanca' foi recusado 4x em PT e passou de primeira em EN. Por isso o refinador SEMPRE devolve inglês, e é essa a razão principal deste perfil existir.",
+    "verification_policy": "Nada aqui veio da documentaçêo oficial da Agnes. Tudo saiu de ~70 chamadas reais medidas em ~/projetos/videos-agnes/README.md e ~/projetos/agnes-nei/NOTAS-API.md, mais uma sonda direta contra a API viva em 2026-08-16 que corrigiu o parâmetro `mode`. Onde a doc e a prática divergem, vale a prática.",
+    "hard_constraint": "A API recusa prompt em português com HTTP 400 (filtro de conteúdo) mesmo em conteúdo perfeitamente legítimo — 'usar um galho como alavanca' foi recusado 4x em PT e passou de primeira em EN. Por isso o refinador SEMPRE devolve inglês, e é essa a razêo principal deste perfil existir.",
     "cost": "US$ 0. Sem créditos, sem cobrança."
   },
 
   "agnes/agnes-image-2.1-flash": {
     "family": "agnes",
     "modality": "text-to-image",
-    "strengths": "Cenário, paisagem, atmosfera e ambientação. Avatar humano fotorrealista também sai bem.",
-    "weaknesses": "Fraco em personagem (sobretudo não-humano estilizado). Não trava identidade entre gerações. Sem seed e sem LoRA, então não há como reproduzir uma saída exatamente.",
-    "prompt_style": "Escreva UM parágrafo descritivo em INGLÊS. Comece pelo assunto com atributos concretos, depois composição e enquadramento, depois luz, depois paleta, e só então o estilo. O descritor de estilo deve conter APENAS estética (medium, época, qualidade de luz, tratamento de cor) — nunca palavras que carreguem criatura, personagem ou público-alvo. MEDIDO: 'fur', 'expressive eyes' e 'children's book' injetaram personagens em prompts que pediam só cenário (uma paisagem voltou com uma menina no meio). O estilo também sequestra o assunto: 'futurista' deixou um esquilo ruivo prateado, e 'castanha' virou cupcake em 7 de 10 estilos — então reafirme o atributo essencial do assunto DEPOIS de nomear o estilo.",
+    "strengths": "Cenário, paisagem, atmosfera e ambientaçêo. Avatar humano fotorrealista também sai bem.",
+    "weaknesses": "Fraco em personagem (sobretudo nêo-humano estilizado). Nêo trava identidade entre gerações. Sem seed e sem LoRA, entêo nêo há como reproduzir uma saída exatamente.",
+    "prompt_style": "Escreva UM parágrafo descritivo em INGLÊS. Comece pelo assunto com atributos concretos, depois composiçêo e enquadramento, depois luz, depois paleta, e só entêo o estilo. O descritor de estilo deve conter APENAS estética (medium, época, qualidade de luz, tratamento de cor) — nunca palavras que carreguem criatura, personagem ou público-alvo. MEDIDO: 'fur', 'expressive eyes' e 'children's book' injetaram personagens em prompts que pediam só cenário (uma paisagem voltou com uma menina no meio). O estilo também sequestra o assunto: 'futurista' deixou um esquilo ruivo prateado, e 'castanha' virou cupcake em 7 de 10 estilos — entêo reafirme o atributo essencial do assunto DEPOIS de nomear o estilo.",
     "ideal_length_words": [40, 90],
     "structure_template": "[SUBJECT with 2-3 concrete visual attributes] in [SETTING with time of day and 2 environmental details]. [COMPOSITION: shot size + angle]. [LIGHT: source + quality + direction]. [COLOR: palette in 2-3 words]. [STYLE: purely aesthetic descriptor]. [RESTATE the subject's essential attribute so the style does not hijack it].",
     "do": [
@@ -25,13 +25,13 @@
     "dont": [
       "Never write the prompt in Portuguese, and never leave a Portuguese phrase inside an otherwise English prompt",
       "Never use creature or audience words as style ('fur', 'expressive eyes', 'children's book', 'cartoon mascot') unless that creature IS the subject — they inject characters into empty scenery",
-      "Never phrase anatomy as a negation ('no two tails', 'not two heads') — MEDIDO: a negação vira atrator e o defeito volta; use a forma positiva",
+      "Never phrase anatomy as a negation ('no two tails', 'not two heads') — MEDIDO: a negaçêo vira atrator e o defeito volta; use a forma positiva",
       "Never request a perfectly frontal symmetric pose for an animal or character — dispara o bug de espelhamento (cauda/cabeça dupla)",
       "Never write dense paragraphs of in-image text — vira sopa de letras",
-      "Never mention seed, reproducibility or LoRA: a imagem não tem esses controles",
+      "Never mention seed, reproducibility or LoRA: a imagem nêo tem esses controles",
       "Never restate the pixel size in words; ele já vai como parâmetro"
     ],
-    "reference_image_behavior": "Referências preservam estilo e composição, mas NÃO travam identidade de personagem com uma única imagem (o rosto muda). Com duas, a identidade melhora muito. Teto útil: 2 (com 5 a saída vira confete de pixels e o prompt é ignorado). Limite de 10 MB por imagem de entrada, então uma saída 4K não serve como referência depois.",
+    "reference_image_behavior": "Referências preservam estilo e composiçêo, mas NêO travam identidade de personagem com uma única imagem (o rosto muda). Com duas, a identidade melhora muito. Teto útil: 2 (com 5 a saída vira confete de pixels e o prompt é ignorado). Limite de 10 MB por imagem de entrada, entêo uma saída 4K nêo serve como referência depois.",
     "reference_image_prompt_rules": [
       "Describe what should CHANGE relative to the reference, not what the reference already shows",
       "With one reference, do not promise identity preservation in the prompt — say which concrete attributes must carry over (clothing, palette, framing)",
@@ -47,8 +47,8 @@
     "family": "agnes",
     "modality": "image-editing",
     "strengths": "Derivar variações coerentes de uma âncora: outras vistas do mesmo indivíduo, mesma paleta, mesmo tratamento.",
-    "weaknesses": "Uma referência sozinha não trava rosto. `ratio` é ignorado neste modo.",
-    "prompt_style": "Escreva em INGLÊS, curto e direto, dizendo o que MUDA em relação à referência. A referência já carrega estilo e composição; repetir o que ela mostra desperdiça o prompt e às vezes faz o modelo redesenhar tudo. Para model sheet, o caminho medido é: uma âncora-mãe em text-to-image e todas as demais vistas derivadas DELA aqui — gerar N vistas independentes em text-to-image produz N personagens diferentes.",
+    "weaknesses": "Uma referência sozinha nêo trava rosto. `ratio` é ignorado neste modo.",
+    "prompt_style": "Escreva em INGLÊS, curto e direto, dizendo o que MUDA em relaçêo à referência. A referência já carrega estilo e composiçêo; repetir o que ela mostra desperdiça o prompt e às vezes faz o modelo redesenhar tudo. Para model sheet, o caminho medido é: uma âncora-mêe em text-to-image e todas as demais vistas derivadas DELA aqui — gerar N vistas independentes em text-to-image produz N personagens diferentes.",
     "ideal_length_words": [20, 60],
     "structure_template": "[WHAT CHANGES: pose, angle, expression, lighting or setting]. [WHAT MUST CARRY OVER from the reference, named concretely]. [Optional: framing].",
     "do": [
@@ -81,8 +81,8 @@
     "family": "agnes",
     "modality": "text-to-video",
     "strengths": "Planos curtos e atmosféricos. Ponto doce medido: ~3,4s.",
-    "weaknesses": "Clipe longo desmorona — o morph inventa o 'entre': objetos se atravessam, movimento vaza, coisas surgem sem razão. Esticar para 18s é onde quebra.",
-    "prompt_style": "Escreva em INGLÊS, uma frase de ação seguida de uma frase de câmera e uma de atmosfera. UM movimento de câmera por clipe, e um único beat de ação — este modelo não sustenta encadeamento de ações. Trate a duração como fixa e curta: descreva o que cabe em ~3 segundos, não uma cena inteira.",
+    "weaknesses": "Clipe longo desmorona — o morph inventa o 'entre': objetos se atravessam, movimento vaza, coisas surgem sem razêo. Esticar para 18s é onde quebra.",
+    "prompt_style": "Escreva em INGLÊS, uma frase de açêo seguida de uma frase de câmera e uma de atmosfera. UM movimento de câmera por clipe, e um único beat de açêo — este modelo nêo sustenta encadeamento de ações. Trate a duraçêo como fixa e curta: descreva o que cabe em ~3 segundos, nêo uma cena inteira.",
     "ideal_length_words": [25, 60],
     "structure_template": "[SUBJECT and ONE action, in the present continuous]. [CAMERA: one movement only]. [LIGHT and ATMOSPHERE]. [Optional: ambient sound].",
     "motion_vocabulary": [
@@ -112,8 +112,8 @@
       "Never describe fast complex choreography — o morph inventa o intervalo e falha"
     ],
     "negative_prompt_supported": true,
-    "key_params": "duration vira num_frames pela regra 8n+1 (teto 441 = 18,4s @24fps). seed e negative_prompt EXISTEM no vídeo (na imagem não). AVISO: o size da resposta mente — pediu 1312x736, entrega 1280x704; medir com ffprobe.",
-    "cheap_concepting_settings": "duration 3.4 e size 1312x736. Custo é zero, mas o rate limit de criação é 5/min e o polling também é limitado — ou seja, o recurso escasso aqui é tempo, não dinheiro.",
+    "key_params": "duration vira num_frames pela regra 8n+1 (teto 441 = 18,4s @24fps). seed e negative_prompt EXISTEM no vídeo (na imagem nêo). AVISO: o size da resposta mente — pediu 1312x736, entrega 1280x704; medir com ffprobe.",
+    "cheap_concepting_settings": "duration 3.4 e size 1312x736. Custo é zero, mas o rate limit de criaçêo é 5/min e o polling também é limitado — ou seja, o recurso escasso aqui é tempo, nêo dinheiro.",
     "worked_example": "Mist drifting slowly across the surface of a still mountain lake at sunrise. Slow push in toward the far shore. Soft golden backlight, cool blue shadows, calm and quiet. Faint ambient water and birdsong.",
     "sources": ["~/projetos/videos-agnes/README.md"]
   },
@@ -122,8 +122,8 @@
     "family": "agnes",
     "modality": "image-to-video",
     "strengths": "Com DUAS referências entra em modo keyframes e interpola A->B de verdade, mantendo o personagem consistente durante o movimento — é o caminho mais confiável para personagem neste modelo.",
-    "weaknesses": "Dois defeitos distintos e medidos. Dentro do clipe: o morph inventa o intervalo (objetos se atravessam, roupa se deforma), e piora quanto mais longo. No corte entre clipes: keyframes gerados separadamente derivam, então roupa e rosto mudam na emenda.",
-    "prompt_style": "Escreva em INGLÊS. Descreva a TRANSIÇÃO entre os dois keyframes, não cada quadro — o modelo já vê as pontas. Uma transformação, um movimento de câmera. Com uma referência só, o clipe é imagem-viva: peça movimento sutil e ambiente, não ação. Técnica medida para sequências: planos curtos de ~3,4s com corte seco em vez de um morph longo, e cada plano usando o quadro anterior como referência, o que carrega figurino e estado adiante.",
+    "weaknesses": "Dois defeitos distintos e medidos. Dentro do clipe: o morph inventa o intervalo (objetos se atravessam, roupa se deforma), e piora quanto mais longo. No corte entre clipes: keyframes gerados separadamente derivam, entêo roupa e rosto mudam na emenda.",
+    "prompt_style": "Escreva em INGLÊS. Descreva a TRANSIÇêO entre os dois keyframes, nêo cada quadro — o modelo já vê as pontas. Uma transformaçêo, um movimento de câmera. Com uma referência só, o clipe é imagem-viva: peça movimento sutil e ambiente, nêo açêo. Técnica medida para sequências: planos curtos de ~3,4s com corte seco em vez de um morph longo, e cada plano usando o quadro anterior como referência, o que carrega figurino e estado adiante.",
     "ideal_length_words": [25, 60],
     "structure_template": "[THE CHANGE from the first frame to the last, as one continuous movement]. [CAMERA: one movement only]. [LIGHT and ATMOSPHERE that must stay constant across the clip].",
     "motion_vocabulary": [

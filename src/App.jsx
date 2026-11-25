@@ -638,7 +638,7 @@ export default function App() {
     setRewritten(shot.prompt ? { prompt: shot.prompt, optimized: true, restored: true } : null);
     // `preview` é o que a barra usa para desenhar a miniatura, e no upload ele é
     // um object URL criado a partir do File — memória do navegador, que nunca foi
-    // persistida e não existe mais numa sessão futura. Sem reconstruí-lo a partir
+    // persistida e nêo existe mais numa sessêo futura. Sem reconstruí-lo a partir
     // das URLs que ficaram gravadas, a referência restaurada aparece como imagem
     // quebrada mesmo estando íntegra no arquivo.
     const assets = (shot.input_assets ?? []).map((asset) => {
@@ -655,15 +655,15 @@ export default function App() {
     refsRef.current = assets;
     setQuote(null);
     setError(null);
-    // Quem rola nesta aplicação é o contêiner `.scroll`, não a janela — o
-    // window.scrollTo daqui não movia nada. E o salto precisa acontecer DEPOIS
-    // do React trocar de aba, senão rola a tela antiga.
+    // Quem rola nesta aplicaçêo é o contêiner `.scroll`, nêo a janela — o
+    // window.scrollTo daqui nêo movia nada. E o salto precisa acontecer DEPOIS
+    // do React trocar de aba, senêo rola a tela antiga.
     window.location.hash = "create";
     requestAnimationFrame(() => {
-      // Instantâneo, não suave: com o arquivo cheio a lista passa de 4000px e a
-      // animação leva segundos, durante os quais a tela parece não ter reagido
+      // Instantâneo, nêo suave: com o arquivo cheio a lista passa de 4000px e a
+      // animaçêo leva segundos, durante os quais a tela parece nêo ter reagido
       // ao clique. Além disso as imagens abaixo terminam de carregar no meio do
-      // caminho e empurram o layout, competindo com a animação.
+      // caminho e empurram o layout, competindo com a animaçêo.
       const scroller = document.querySelector(".scroll");
       (scroller ?? window).scrollTo({ top: 0 });
       // O cursor já no campo de texto: quem clicou em Redo quer editar a ideia

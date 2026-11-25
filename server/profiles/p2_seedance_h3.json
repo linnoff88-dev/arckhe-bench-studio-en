@@ -34,7 +34,7 @@
       "tilt up", "tilt down", "crane up", "handheld follow", "static locked-off shot", "rack focus",
       "whip pan", "low angle", "overhead top-down", "macro close-up", "cut to"
     ],
-    "camera_directive_syntax": "No bracketed directive DSL. Seedance takes camera direction as plain language placed FIRST in the sentence or in a labeled field block. Two documented shapes: (1) inline, e.g. \"Slow push in on a chrome espresso machine as steam rises...\"; (2) a bracketed FIELD block (not a camera command), e.g. \"ã€Conceptã€‘product hero\\nã€Styleã€‘clean commercial, soft key\\nã€Sceneã€‘matte black desk\\nã€Cameraã€‘slow dolly in, ending on a locked macro of the logo\". The field block is for separating style from action, not for issuing camera commands.",
+    "camera_directive_syntax": "No bracketed directive DSL. Seedance takes camera direction as plain language placed FIRST in the sentence or in a labeled field block. Two documented shapes: (1) inline, e.g. \"Slow push in on a chrome espresso machine as steam rises...\"; (2) a bracketed FIELD block (not a camera command), e.g. \"ê€Conceptê€‘product hero\\nê€Styleê€‘clean commercial, soft key\\nê€Sceneê€‘matte black desk\\nê€Cameraê€‘slow dolly in, ending on a locked macro of the logo\". The field block is for separating style from action, not for issuing camera commands.",
     "do": [
       "Lead with the camera move, then subject, then action",
       "Use explicit timestamps (0-6s, 6-12s) whenever duration is 10s or more",

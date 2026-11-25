@@ -15,7 +15,7 @@
     "modality": "text-to-video",
     "strengths": [
       "Native synchronized audio: dialogue, sound effects and ambience generated with the video, no separate audio pass",
-      "Best-in-class prompt adherence for cARCKHÉtic language (shot size, lens, camera move, lighting)",
+      "Best-in-class prompt adherence for cARCKH�tic language (shot size, lens, camera move, lighting)",
       "Physically plausible motion and lighting; strong on real-world materials, liquids, fabric, skin",
       "Handles a full paragraph of directorial detail without collapsing to a generic look",
       "1080p and 4k enum available on this fal endpoint; 24fps native"
@@ -28,7 +28,7 @@
       "Most expensive of the four families on a per-second basis; not a bulk concepting model at default settings",
       "Text rendering inside the frame (product labels, UI copy) is unreliable"
     ],
-    "prompt_style": "Write one dense cARCKHÉtic paragraph, not a bullet list and not a shot script. Follow Google's documented anatomy in order: subject, then context/scene, then action, then style, then camera positioning and motion, then composition, then focus/lens, then ambiance (color palette and lighting), then audio. Use adjective-rich, concrete, visually checkable language ('brushed aluminium bottle beaded with condensation') over abstract mood words ('premium feel'). One continuous action beat only, because 8 seconds cannot hold two. State the camera move explicitly or the model picks a slow generic push-in. Put audio at the end as its own sentence or two so the audio direction does not contaminate the visual description. Never phrase a constraint as a negation inside the prompt; Google explicitly says 'no' instructions do not work, so put exclusions in negative_prompt as a plain comma-separated noun list.",
+    "prompt_style": "Write one dense cARCKH�tic paragraph, not a bullet list and not a shot script. Follow Google's documented anatomy in order: subject, then context/scene, then action, then style, then camera positioning and motion, then composition, then focus/lens, then ambiance (color palette and lighting), then audio. Use adjective-rich, concrete, visually checkable language ('brushed aluminium bottle beaded with condensation') over abstract mood words ('premium feel'). One continuous action beat only, because 8 seconds cannot hold two. State the camera move explicitly or the model picks a slow generic push-in. Put audio at the end as its own sentence or two so the audio direction does not contaminate the visual description. Never phrase a constraint as a negation inside the prompt; Google explicitly says 'no' instructions do not work, so put exclusions in negative_prompt as a plain comma-separated noun list.",
     "ideal_length_words": [60, 140],
     "structure_template": "[Subject: specific noun phrase with material, color, condition] in [Context: setting, time of day, surrounding detail]. [Action: one continuous verb beat over ~8 seconds]. [Style: film-style keywords, e.g. documentary, film noir, glossy commercial, 16mm]. [Camera: e.g. slow dolly-in, orbiting tracking shot, static locked-off, aerial descent] , [Composition: wide shot / medium / extreme close-up]. [Lens & focus: shallow focus, macro lens, anamorphic wide-angle]. [Ambiance: color palette + lighting, e.g. warm tungsten key with cool blue rim, golden hour]. Audio: [ambient bed], [specific sound effects]. [Optional dialogue: Speaker: \"line of dialogue.\"]",
     "motion_vocabulary": [
@@ -78,7 +78,7 @@
     "reference_image_prompt_rules": [],
     "duration_and_fps": "duration enum '4s' | '6s' | '8s' (default 8s). 24fps. resolution enum '720p' (default) | '1080p' | '4k'. Google documents 1080p and 4K as 8s-only. aspect_ratio '16:9' (default) or '9:16'. Prompt field max 20000 characters.",
     "key_params": {
-      "prompt": "The full cARCKHÉtic paragraph. Max 20000 chars, but 60-140 words is the working range.",
+      "prompt": "The full cARCKH�tic paragraph. Max 20000 chars, but 60-140 words is the working range.",
       "duration": "'4s' | '6s' | '8s'. Use '4s' for cheap concepting, '8s' for the final and for 1080p/4k.",
       "resolution": "'720p' | '1080p' | '4k'. '720p' for concepting, '1080p' for delivery.",
       "aspect_ratio": "'16:9' | '9:16'. No square option.",
@@ -120,7 +120,7 @@
       "Same safety filtering and same caption-bleed risk on dialogue prompts",
       "More prone to soft or mushy texture at 720p, which can misread as a bad prompt when it is just the tier"
     ],
-    "prompt_style": "Identical grammar to fal-ai/veo3.1: one cARCKHÉtic paragraph in subject > context > action > style > camera > composition > lens > ambiance > audio order. Because the fast tier loses fine detail, spend the word budget on silhouette, motion and lighting rather than micro-texture. Keep the scene simpler: one subject, one camera move, an uncluttered background. If the concept survives here it will look better on the full model with the exact same prompt.",
+    "prompt_style": "Identical grammar to fal-ai/veo3.1: one cARCKH�tic paragraph in subject > context > action > style > camera > composition > lens > ambiance > audio order. Because the fast tier loses fine detail, spend the word budget on silhouette, motion and lighting rather than micro-texture. Keep the scene simpler: one subject, one camera move, an uncluttered background. If the concept survives here it will look better on the full model with the exact same prompt.",
     "ideal_length_words": [50, 110],
     "structure_template": "[Subject: specific noun phrase with material and color] in [Context: setting and time of day]. [Action: one continuous verb beat]. [Style keywords]. [Camera move], [Composition]. [Lens & focus]. [Ambiance: palette + lighting]. Audio: [ambience], [sound effects]. [Optional Speaker: \"short line.\"]",
     "motion_vocabulary": [
@@ -158,7 +158,7 @@
     "reference_image_prompt_rules": [],
     "duration_and_fps": "duration '4s' | '6s' | '8s' (default 8s). 24fps. resolution '720p' (default) | '1080p' | '4k'. aspect_ratio '16:9' (default) | '9:16'. Prompt max 20000 characters.",
     "key_params": {
-      "prompt": "CARCKHÉtic paragraph, 50-110 words at this tier.",
+      "prompt": "CARCKH�tic paragraph, 50-110 words at this tier.",
       "duration": "'4s' for concepting, '8s' for a final read.",
       "resolution": "'720p' for concepting, '1080p' when the concept is locked.",
       "aspect_ratio": "'16:9' | '9:16'.",
@@ -287,7 +287,7 @@
       "Only one subject identity per set of references; it is not a way to combine two different products",
       "Safety filters still apply to the reference images themselves"
     ],
-    "prompt_style": "Treat the references as the casting and the prompt as the direction. Refer to the subject by a short generic handle that matches what the references show ('the bottle', 'the sneaker', 'the woman with short dark hair') and then spend every remaining word on scene, action, camera, composition, lighting and audio. Do NOT re-describe the subject's appearance; the references already define it and a competing description is the main cause of a product going off-model. Write it as one cARCKHÉtic paragraph in Veo's normal order with the subject slot reduced to the handle: handle > context > action > style > camera > composition > lens > ambiance > audio. Because there is no negative_prompt on this endpoint, everything you want excluded has to be handled by writing a scene that simply does not contain it.",
+    "prompt_style": "Treat the references as the casting and the prompt as the direction. Refer to the subject by a short generic handle that matches what the references show ('the bottle', 'the sneaker', 'the woman with short dark hair') and then spend every remaining word on scene, action, camera, composition, lighting and audio. Do NOT re-describe the subject's appearance; the references already define it and a competing description is the main cause of a product going off-model. Write it as one cARCKH�tic paragraph in Veo's normal order with the subject slot reduced to the handle: handle > context > action > style > camera > composition > lens > ambiance > audio. Because there is no negative_prompt on this endpoint, everything you want excluded has to be handled by writing a scene that simply does not contain it.",
     "ideal_length_words": [50, 120],
     "structure_template": "[Short handle matching the reference subject] in [Context: the new setting you want, with surface, background and time of day]. [Action: one continuous beat over 8 seconds]. [Style keywords]. [Camera move], [Composition]. [Lens & focus]. [Ambiance: palette + lighting]. Audio: [ambience], [sound effects]. [Optional Speaker: \"short line.\"]",
     "motion_vocabulary": [
@@ -381,7 +381,7 @@
       "In-frame text rendering is unreliable",
       "The default negative_prompt 'blur, distort, and low quality' silently applies unless you override it"
     ],
-    "prompt_style": "Write like a director issuing shot directions, not like someone listing objects. Kling 3.0 rewards cARCKHÉtic intent: name the framing, the subject's movement and the camera's behavior in the same breath. Define core subjects clearly at the very start and keep those exact descriptions consistent for the whole prompt, using unique labels rather than pronouns or synonyms. For anything longer than about 6 seconds, do not write one dense paragraph, use multi_prompt with one shot per beat and its own duration, because a single paragraph stretched over 15 seconds drifts. When native audio is on, state explicitly who speaks and when, bind the dialogue to a visible action, and add a vocal description. Use 'Immediately,' as a temporal marker to keep two lines from merging.",
+    "prompt_style": "Write like a director issuing shot directions, not like someone listing objects. Kling 3.0 rewards cARCKH�tic intent: name the framing, the subject's movement and the camera's behavior in the same breath. Define core subjects clearly at the very start and keep those exact descriptions consistent for the whole prompt, using unique labels rather than pronouns or synonyms. For anything longer than about 6 seconds, do not write one dense paragraph, use multi_prompt with one shot per beat and its own duration, because a single paragraph stretched over 15 seconds drifts. When native audio is on, state explicitly who speaks and when, bind the dialogue to a visible action, and add a vocal description. Use 'Immediately,' as a temporal marker to keep two lines from merging.",
     "ideal_length_words": [60, 150],
     "structure_template": "SINGLE SHOT: [Subject: unique labeled description, e.g. 'A black-suited agent, mid-40s, close-cropped grey hair'] in [Setting]. [Framing: e.g. macro close-up / profile shot / wide establishing]. [Subject motion] while [Camera behavior: tracking, panning, moving in sync]. [Lighting and mood]. [Style keywords]. [Audio: who speaks, vocal quality, then the quoted line]. || MULTI-SHOT (multi_prompt): [{prompt: 'Shot 1. [framing] [subject label] [action] [camera]', duration: '5'}, {prompt: 'Shot 2. Immediately, [framing] [same subject label] [action] [camera]', duration: '5'}] with the total at or under 15s.",
     "motion_vocabulary": [
@@ -441,7 +441,7 @@
     },
     "worked_example": {
       "user_idea": "a barista making a latte, then a customer taking the first sip and smiling",
-      "optimized_prompt": "multi_prompt: [{\"prompt\": \"Shot 1. Macro close-up. [Character A: a tattooed barista in a black apron] pours steamed milk in a slow spiral into a white ceramic cup, a rosetta forming on the surface. The camera tracks the pour downward and holds. Warm cafÃ© light, shallow depth of field, photorealistic.\", \"duration\": \"5\"}, {\"prompt\": \"Shot 2. Immediately, medium profile shot. [Character B: a woman in a mustard coat] lifts the same white cup and takes the first sip, then a slow smile spreads across her face. The camera moves in sync with her, drifting in slightly. Same warm cafÃ© light, soft window backlight, photorealistic.\", \"duration\": \"5\"}]"
+      "optimized_prompt": "multi_prompt: [{\"prompt\": \"Shot 1. Macro close-up. [Character A: a tattooed barista in a black apron] pours steamed milk in a slow spiral into a white ceramic cup, a rosetta forming on the surface. The camera tracks the pour downward and holds. Warm café light, shallow depth of field, photorealistic.\", \"duration\": \"5\"}, {\"prompt\": \"Shot 2. Immediately, medium profile shot. [Character B: a woman in a mustard coat] lifts the same white cup and takes the first sip, then a slow smile spreads across her face. The camera moves in sync with her, drifting in slightly. Same warm café light, soft window backlight, photorealistic.\", \"duration\": \"5\"}]"
     },
     "sources": [
       "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/v3/pro/text-to-video",
