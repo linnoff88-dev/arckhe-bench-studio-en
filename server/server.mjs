@@ -22,7 +22,7 @@ import { readCatalogSync, syncFalCatalog } from "./catalog_sync.mjs";
 import { createStore } from "./db.mjs";
 import { loadOrBuildCapabilityManifest } from "./build_capabilities.mjs";
 import { agnesProvider } from "./providers/agnes.mjs";
-import { createInemaimgProvider } from "./providers/inemaimg.mjs";
+import { createARCKHÉimgProvider } from "./providers/ARCKHÉimg.mjs";
 import { kieProvider } from "./providers/kie.mjs";
 import { createKlingProvider } from "./providers/kling.mjs";
 import { createModesStore } from "./modes_store.mjs";
@@ -936,7 +936,7 @@ const FORMATS = {
   tvspot: {
     label: "TV Spot",
     brief:
-      "Cinematic commercial framing. Locked-off or slow dolly, filmic color, a single clear hero composition, product centered and lit like a luxury ad. Calm, expensive, confident.",
+      "CARCKHÉtic commercial framing. Locked-off or slow dolly, filmic color, a single clear hero composition, product centered and lit like a luxury ad. Calm, expensive, confident.",
   },
   product: {
     label: "Product Still",
@@ -956,7 +956,7 @@ const FORMATS = {
 const UGC_FAMILY_RULES = {
   flux: "For an image, make this a candid phone or 2000s digicam creator frame: one person, one product, one readable gesture, natural indoor light, and enough separation for the product to read. Use short positive prose, subject first, and never write negative instructions because FLUX has no negative prompt.",
   gemini: "For an image, write a natural scene description with the creator and product roles explicit. If references are attached, identify each by role and preserve the product or face instead of re-describing it. Keep any new on-image copy short and quote it exactly only when requested.",
-  openai: "For an image, use a plain designer brief: deliverable, creator action, product placement, composition, and lighting. Keep it compact. Avoid dense copy, pixel-exact layout promises, or a long cinematic paragraph; GPT Image is better at the visual than precise ad typography.",
+  openai: "For an image, use a plain designer brief: deliverable, creator action, product placement, composition, and lighting. Keep it compact. Avoid dense copy, pixel-exact layout promises, or a long cARCKHÉtic paragraph; GPT Image is better at the visual than precise ad typography.",
   recraft: "For an image, use a concise controlled description. State the creator, product, composition, and visual style. If a brand layout or headline matters, specify the hierarchy and exact short text directly; keep the rest of the scene simple.",
   seedream: "For an image, describe one candid creator moment with a clear product action and simple social composition. Keep the scene concrete and avoid stacking many props, claims, or text elements.",
   qwen: "For an image, keep an entity → action → scene → style order. Make the creator's gesture and the product's position explicit, but do not turn the prompt into a list of ad buzzwords.",
@@ -1083,7 +1083,7 @@ async function falPoll(modelId, requestId, { onUpdate } = {}) {
 // ---------------------------------------------------------------- providers
 //
 // One interface, N backends. Ported from ~/projetos/videoanima-skill/provedores.py,
-// which already runs this exact shape in production (agnes | inemaimg | kie).
+// which already runs this exact shape in production (agnes | ARCKHÉimg | kie).
 // Its rule holds here too:
 //
 //   "As armadilhas MEDIDAS de cada API moram no adaptador dela, nunca no
@@ -1117,7 +1117,7 @@ const PROVIDERS = {
   },
   agnes: agnesProvider,
   // Local: grava o PNG direto em OUTPUTS, por isso precisa saber onde é.
-  inemaimg: createInemaimgProvider({ outputsDir: OUTPUTS }),
+  ARCKHÉimg: createARCKHÉimgProvider({ outputsDir: OUTPUTS }),
   kie: kieProvider,
   // O adapter precisa saber quais params o modelo declara: mandar flag que o
   // modelo nao declara faz o CLI recusar.
@@ -1315,7 +1315,7 @@ async function mirrorOutputs(outputs, requestId) {
   const mirrored = [];
   for (let index = 0; index < outputs.length; index++) {
     const output = outputs[index];
-    // Provider local (inemaimg e afins) já escreve o arquivo em disco: não há
+    // Provider local (ARCKHÉimg e afins) já escreve o arquivo em disco: não há
     // nada remoto para espelhar. Espelhar mesmo assim faria o servidor baixar
     // de si próprio e guardar uma segunda cópia do mesmo PNG.
     if (output.local_path) { mirrored.push({ ...output, remote_url: output.remote_url ?? null }); continue; }

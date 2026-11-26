@@ -92,7 +92,7 @@ function translateError(error) {
 // sufixos existem só para o registry poder declarar as lanes i2i e i2v com slot
 // de referência — o que muda é o payload, não o modelo. Mandar o sufixo devolve
 //   503 model_not_found: No available channel for model agnes-image-2.1-flash/edit
-// Este é o mesmo erro que o inemaimg deu com /edit; aqui ele passou despercebido
+// Este é o mesmo erro que o ARCKHÉimg deu com /edit; aqui ele passou despercebido
 // porque só os caminhos t2i e t2v tinham sido testados.
 function apiModel(modelId) {
   return modelId.replace(/^agnes\//, "").replace(/\/(edit|i2v)$/, "");

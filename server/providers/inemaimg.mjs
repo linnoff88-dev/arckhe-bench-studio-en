@@ -1,7 +1,7 @@
-// inemaimg.mjs — adapter do servidor local de imagem (DGX Spark GB10).
+// ARCKHÉimg.mjs — adapter do servidor local de imagem (DGX Spark GB10).
 //
-// Portado de img_inemaimg() em ~/projetos/videoanima-skill/provedores.py.
-// Repo do servidor: ~/projetos/inemaimg (FastAPI em Docker).
+// Portado de img_ARCKHÉimg() em ~/projetos/videoanima-skill/provedores.py.
+// Repo do servidor: ~/projetos/ARCKHÉimg (FastAPI em Docker).
 //
 // Diferenças que importam em relação aos providers remotos:
 //
@@ -21,13 +21,13 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const BASE = process.env.INEMAIMG_URL || "http://127.0.0.1:8000";
+const BASE = process.env.ARCKHÉIMG_URL || "http://127.0.0.1:8000";
 const TIMEOUT_MS = 600000;
 
 function hint(detail) {
   return new Error(
-    `inemaimg (${BASE}) não respondeu: ${detail}. ` +
-    "O container está no ar? `cd ~/projetos/inemaimg && docker compose up -d`",
+    `ARCKHÉimg (${BASE}) não respondeu: ${detail}. ` +
+    "O container está no ar? `cd ~/projetos/ARCKHÉimg && docker compose up -d`",
   );
 }
 
@@ -80,18 +80,18 @@ function seedFor(prompt, size) {
   return h;
 }
 
-export function createInemaimgProvider({ outputsDir, mediaUrlBase = "/media" }) {
+export function createARCKHÉimgProvider({ outputsDir, mediaUrlBase = "/media" }) {
   async function submit(modelId, input) {
-    // `inemaimg/flux2-klein/edit` e `inemaimg/flux2-klein` são o MESMO modelo no
+    // `ARCKHÉimg/flux2-klein/edit` e `ARCKHÉimg/flux2-klein` são o MESMO modelo no
     // servidor: o sufixo /edit existe só para o registry poder declarar a lane
     // i2i com o slot de referências. Mandar "flux2-klein/edit" devolve 404.
-    const model = modelId.replace(/^inemaimg\//, "").replace(/\/edit$/, "");
+    const model = modelId.replace(/^ARCKHÉimg\//, "").replace(/\/edit$/, "");
     const size = String(input.size ?? "1312x736");
     const { width, height } = dimensions(size);
     const refs = [];
     for (const ref of refsFrom(input)) {
       try { const b64 = await toBase64(ref); if (b64) refs.push(b64); }
-      catch (error) { console.warn(`inemaimg: referência ignorada (${error.message})`); }
+      catch (error) { console.warn(`ARCKHÉimg: referência ignorada (${error.message})`); }
     }
 
     const body = {
@@ -120,19 +120,19 @@ export function createInemaimgProvider({ outputsDir, mediaUrlBase = "/media" }) 
     if (!response.ok) {
       let detail = text;
       try { detail = JSON.parse(text)?.detail ?? text; } catch { /* corpo cru */ }
-      throw new Error(`inemaimg recusou (HTTP ${response.status}): ${String(detail).slice(0, 300)}`);
+      throw new Error(`ARCKHÉimg recusou (HTTP ${response.status}): ${String(detail).slice(0, 300)}`);
     }
 
     const data = JSON.parse(text);
     const b64 = data.image ?? data.images?.[0];
-    if (!b64) throw new Error("inemaimg respondeu sem imagem.");
+    if (!b64) throw new Error("ARCKHÉimg respondeu sem imagem.");
 
-    const filename = `inemaimg-${model}-${Date.now()}-0.png`;
+    const filename = `ARCKHÉimg-${model}-${Date.now()}-0.png`;
     const localPath = join(outputsDir, filename);
     await writeFile(localPath, Buffer.from(b64, "base64"));
 
     return {
-      request_id: `inemaimg-${Date.now()}`,
+      request_id: `ARCKHÉimg-${Date.now()}`,
       inline: {
         images: [{
           url: `${mediaUrlBase}/${filename}`,
@@ -148,12 +148,12 @@ export function createInemaimgProvider({ outputsDir, mediaUrlBase = "/media" }) 
   }
 
   return {
-    label: "inemaimg (local, DGX)",
+    label: "ARCKHÉimg (local, DGX)",
     // Servico local: a pergunta nao e "tem chave", e "esta no ar". A resposta e
     // assincrona e o servidor guarda em cache por um minuto.
     availability: async () => (await health())
       ? { available: true }
-      : { available: false, reason: `Servidor local nao responde em ${BASE}`, hint: "cd ~/projetos/inemaimg && docker compose up -d. Custo zero." },
+      : { available: false, reason: `Servidor local nao responde em ${BASE}`, hint: "cd ~/projetos/ARCKHÉimg && docker compose up -d. Custo zero." },
     // O adapter converte para base64 cru antes de enviar.
     accepts: { dataUri: true },
     submit,
@@ -164,4 +164,4 @@ export function createInemaimgProvider({ outputsDir, mediaUrlBase = "/media" }) 
   };
 }
 
-export default createInemaimgProvider;
+export default createARCKHÉimgProvider;

@@ -22,7 +22,7 @@ export const FIELDS = [
   { key: "AGNES_API_KEY", group: "generation", secret: true, label: "Agnes AI", effect: "4 image and video models at zero cost. Requires English prompts.", help: "https://apihub.agnes-ai.com" },
   { key: "KIE_API_KEY", group: "generation", secret: true, label: "kie.ai", effect: "4 models billed in credits (Z-Image, Veo 3 fast).", help: "https://kie.ai/api-key" },
 
-  { key: "INEMAIMG_URL", group: "local", secret: false, fallback: "http://127.0.0.1:8000", label: "inemaimg", effect: "2 local models on your own GPU (FLUX.2, Qwen-Edit). Zero cost.", help: "https://github.com/inematds/inemaimg" },
+  { key: "ARCKHÉIMG_URL", group: "local", secret: false, fallback: "http://127.0.0.1:8000", label: "ARCKHÉimg", effect: "2 local models on your own GPU (FLUX.2, Qwen-Edit). Zero cost.", help: "https://github.com/linnoff88-dev/ARCKHÉimg" },
   { key: "OLLAMA_URL", group: "local", secret: false, fallback: "http://127.0.0.1:11434", label: "ollama", effect: "Local engine for the website and document builder. Needs a GPU.", help: "https://ollama.com" },
 
   { key: "GOOGLE_API_KEY", group: "refine", secret: true, label: "Google AI Studio", effect: "First link of the prompt rewriter (gemini-3-flash-preview).", help: "https://aistudio.google.com/apikey" },
