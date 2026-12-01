@@ -35,7 +35,7 @@ Your keys stay server-side on your machine. Your prompts are editable before you
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/
 
 ## Why this exists
 
@@ -80,7 +80,7 @@ any refiner your prompt is sent raw â€” which Agnes rejects, because it req
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/linnoff88-dev/bench-studio-en.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-en.git
 cd bench-studio-en
 npm install
 ```

@@ -36,7 +36,7 @@ units instead of disappearing into mystery credits.
 
 ## ðŸ“– User guide
 
-Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/
+Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/
 
 ## Why this exists
 
@@ -91,7 +91,7 @@ anything:
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/linnoff88-dev/bench-studio-en.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-en.git
 cd bench-studio-en
 npm install
 ```

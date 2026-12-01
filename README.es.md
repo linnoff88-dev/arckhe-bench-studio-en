@@ -36,7 +36,7 @@ en lugar de desaparecer en crêÂ©ditos misteriosos.
 
 ## ê°Å¸ââ GuêÂ­a de uso
 
-GuêÂ­a completa (pêÂ¡gina de presentaciêÂ³n + paso a paso): **https://linnoff88-dev.github.io/
+GuêÂ­a completa (pêÂ¡gina de presentaciêÂ³n + paso a paso): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/
 
 ## Por quêÂ© existe
 
@@ -91,7 +91,7 @@ menos uno de estos:
 ### 1. Clona e instala
 
 ```bash
-git clone https://github.com/linnoff88-dev/bench-studio-en.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-en.git
 cd bench-studio-en
 npm install
 ```
