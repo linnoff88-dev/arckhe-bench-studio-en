@@ -1,3 +1,5 @@
+**Idiomas:** [Português](README.pt.md) · [English](README.en.md) · [Español](README.es.md)
+
 <div align="center">
 
 # Bench Studio
