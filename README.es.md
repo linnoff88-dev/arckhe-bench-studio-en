@@ -78,7 +78,7 @@ menos uno de estos:
 | [Kling](https://klingai.com) | 26 | crêÂ©ditos del plan | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | cero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | crêÂ©ditos | `KIE_API_KEY` |
-| [ARCKHêimg](https://github.com/linnoff88-dev/ARCKHêimg) | 2 | cero (tu GPU) | un servidor local en ejecuciêÂ³n |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | cero (tu GPU) | un servidor local en ejecuciêÂ³n |
 
 **Opcional, pero recomendable**
 
@@ -211,7 +211,7 @@ A grandes rasgos, en orden de lo que realmente te protege:
 
 ## Consejos que te ahorran tiempo y dinero
 
-**Empieza con las rutas gratuitas.** Agnes (4 modelos) e ARCKHêimg (2, en tu propia GPU) no
+**Empieza con las rutas gratuitas.** Agnes (4 modelos) e ARCKHÉimg (2, en tu propia GPU) no
 cuestan nada. En el catêÂ¡logo de modelos, activa exactamente ese grupo con el interruptor
 **No cost**. êÅ¡salas para encontrar el prompt que funciona y luego gasta en el modelo que mejor
 lo genere.
@@ -284,7 +284,7 @@ flowchart LR
     API --> Quote["Motor de cotizaciêÂ³n y precios"]
 
     Prompt --> Router
-    Router --> Prov["fal êÂ· Kling êÂ· Agnes êÂ· kie êÂ· ARCKHêimg"]
+    Router --> Prov["fal êÂ· Kling êÂ· Agnes êÂ· kie êÂ· ARCKHÉimg"]
     Prov --> Mirror["Copia local de medios"]
 
     API --> Projects["Ejecutor de sitios web y PDFs"]
