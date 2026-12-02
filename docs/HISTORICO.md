@@ -36,7 +36,7 @@ cêÂ³digo falava fal diretamente, em todos os pontos.
 |---|---|
 | `8f95c30` | **Camada PROVIDERS** ê¢â¬â um contrato (submit/poll/quote/actual), N backends. Modelo sem `provider` = fal, entêÂ£o as 37 rotas nêÂ£o mudaram no dia zero. |
 | `9177c2d` | **Agnes** (4 modelos, custo zero) ê¢â¬â primeiro provedor nêÂ£o-fal |
-| `43c31af` | **ARCKHêimg** (2 modelos, local na GPU) |
+| `43c31af` | **ARCKHÉimg** (2 modelos, local na GPU) |
 | `85aeb23` | **kie.ai** (4 modelos, crêÂ©ditos) |
 | `1120d1a`, `7ac3f10` | **Kling** (26 modelos) via CLI oficial com OAuth; catêÂ¡logo gerado sozinho do `who_am_i` |
 
@@ -218,7 +218,7 @@ variêÂ¡vel**. `ReferenceError` no render, React desmonta a êÂ¡rvore, e
 
 Foi o usuêÂ¡rio quem reportou. A API estava intacta o tempo todo (`/api/models`:
 200, 73 modelos, 11ms). O mesmo commit deixou pela metade o que prometia: a lista
-fixa `["agnes","ARCKHêimg"]` continuou na interface enquanto o servidor jêÂ¡
+fixa `["agnes","ARCKHÉimg"]` continuou na interface enquanto o servidor jêÂ¡
 derivava a classe do adapter.
 
 **Por que passou:** o teste que cobria isso existia e nunca rodou (3.14).
@@ -252,7 +252,7 @@ base64 image data"*.
 NêÂ£o dava para resolver com um formato êÂºnico, porque cada provedor aceita uma
 coisa (medido): Agnes aceita base64 (a doc afirma exigir URL pêÂºblica, e êÂ© falso);
 Kling recebe caminho local e faz o upload sozinho; kie e fal sêÂ³ URL pêÂºblica;
-ARCKHêimg base64 cru. O adapter passou a **declarar** o que aceita.
+ARCKHÉimg base64 cru. O adapter passou a **declarar** o que aceita.
 
 ### 4.4 ê¢â¬â Miniatura quebrada ao restaurar referêÂªncia no Redo
 
@@ -274,7 +274,7 @@ durante os quais a tela parecia nêÂ£o ter reagido ao clique.
 
 ### 4.6 ê¢â¬â Sufixo de rota indo para a API do provedor
 
-Corrigido em `43c31af` (ARCKHêimg) e `85aeb23` (Agnes).
+Corrigido em `43c31af` (ARCKHÉimg) e `85aeb23` (Agnes).
 
 `/edit` e `/i2v` existem no registry sêÂ³ para declarar a lane. Eu mandava o sufixo
 para a API, que respondia `model_not_found`. Na Agnes o defeito ficou **invisêÂ­vel
@@ -306,7 +306,7 @@ serifada. Trocado por um resumo de design de algumas centenas de tokens.
 
 Corrigido em `cabe485`, apontado pelo usuêÂ¡rio.
 
-Escrevi na interface que Agnes e ARCKHêimg **sêÂ£o** gratuitos. NêÂ£o sêÂ£o: grêÂ¡tis nêÂ£o
+Escrevi na interface que Agnes e ARCKHÉimg **sêÂ£o** gratuitos. NêÂ£o sêÂ£o: grêÂ¡tis nêÂ£o
 êÂ© propriedade de um provedor, êÂ© o que a conta cobra hoje. O free tier do Gemini
 esgotou no meio da prêÂ³pria sessêÂ£o em que escrevi isso.
 

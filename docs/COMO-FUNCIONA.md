@@ -64,7 +64,7 @@ a camada nasceu.
 | Kling | 26 | crêÂ©ditos do plano | CLI oficial com OAuth |
 | Agnes AI | 4 | zero | `AGNES_API_KEY` |
 | kie.ai | 4 | crêÂ©ditos | `KIE_API_KEY` |
-| ARCKHêimg | 2 | zero (local, sua GPU) | nenhuma |
+| ARCKHÉimg | 2 | zero (local, sua GPU) | nenhuma |
 
 ### Armadilhas medidas, por provedor
 
@@ -87,7 +87,7 @@ defaults e valores aceitos de cada modelo. **Sem retry automêÂ¡tico, de pro
 re-submeter. O CLI **trunca a saêÂ­da em 65536 bytes** quando o stdout êÂ© pipe
 (`who_am_i` tem 187 KB), entêÂ£o toda captura passa por arquivo temporêÂ¡rio.
 
-**ARCKHêimg** ê¢â¬â responde em base64, nêÂ£o em URL. O adapter grava o PNG e devolve
+**ARCKHÉimg** ê¢â¬â responde em base64, nêÂ£o em URL. O adapter grava o PNG e devolve
 `local_path`; o espelhamento pula saêÂ­das que jêÂ¡ sêÂ£o locais, senêÂ£o o servidor
 baixaria de si mesmo. Faz hot-swap de modelo em memêÂ³ria (~32 GB de VRAM), entêÂ£o
 sêÂ³ um modelo fica registrado. Seed vazia êÂ© derivada do prompt, nêÂ£o constante ê¢â¬â
@@ -116,7 +116,7 @@ declara**, nunca de uma lista de nomes na interface:
 
 | Classe | Significado | Medido hoje |
 |---|---|---|
-| `free` | custo zero agora | 6 (agnes 4, ARCKHêimg 2) |
+| `free` | custo zero agora | 6 (agnes 4, ARCKHÉimg 2) |
 | `credits` | consome crêÂ©dito de um plano | 26 (kling) |
 | `paid` | cobra em dêÂ³lar | 24 (fal 21, kie 3) |
 | `unknown` | sêÂ³ dêÂ¡ para saber depois de rodar | 17 (fal 16 por segundo de compute, kie 1) |
@@ -137,7 +137,7 @@ falta de chave ou escolha ê¢â¬â e aêÂ­ nêÂ£o dêÂ¡ para
 
 **Disponibilidade** êÂ© fato, calculado, nunca gravado, com cache de 60s. Cada
 adapter responde por si: fal/agnes/kie olham a chave, Kling olha a credencial do
-CLI, ARCKHêimg pergunta ao `/health` do servidor local. Modelo indisponêÂ­vel
+CLI, ARCKHÉimg pergunta ao `/health` do servidor local. Modelo indisponêÂ­vel
 aparece cinza com o motivo e como resolver ê¢â¬â **nêÂ£o some**.
 
 **Curadoria** êÂ© preferêÂªncia, em `data/catalog-prefs.json`, e guarda **sêÂ³ as
