@@ -173,7 +173,7 @@
       "prompt_expansion is on by default and will silently rewrite a carefully engineered prompt; leave it on only for one-liners",
       "Negative prompt capped at 500 characters, prompt at 5000 characters",
       "Alibaba's own docs note the family works best in Simplified Chinese and English; other languages are rendered as glyphs more than understood as instructions",
-      "Photorealism and cARCKHÉtic look are not its headline strength compared with its typography and layout control",
+      "Photorealism and cinematic look are not its headline strength compared with its typography and layout control",
       "Short one-line prompts underuse the architecture and give generic results",
       "Max output 2048x2048"
     ],
@@ -198,7 +198,7 @@
       "Do not exceed 5000 prompt characters or 500 negative_prompt characters",
       "Do not describe copy indirectly ('a title about coffee'); give the literal string",
       "Do not mix more than two languages of in-image copy in one pass without declaring each",
-      "Do not rely on it as your photoreal-cARCKHÉtic engine when typography is not the point",
+      "Do not rely on it as your photoreal-cinematic engine when typography is not the point",
       "Do not restate negatives inside the prompt body, it competes with negative_prompt"
     ],
     "negative_prompt_supported": true,

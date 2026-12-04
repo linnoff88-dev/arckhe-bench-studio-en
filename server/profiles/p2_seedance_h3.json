@@ -58,7 +58,7 @@
       "prompt": "The only required field. Carries all direction.",
       "duration": "String, 'auto' or '4'-'30'. Use '5' for cheap concepting; every extra second bills.",
       "resolution": "'480p' or '720p'. Use '480p' for concepting, roughly half the per-second cost.",
-      "aspect_ratio": "'16:9' for YouTube, '9:16' for shorts, '21:9' for cARCKHÉtic. Set it explicitly rather than 'auto'.",
+      "aspect_ratio": "'16:9' for YouTube, '9:16' for shorts, '21:9' for cinematic. Set it explicitly rather than 'auto'.",
       "generate_audio": "Boolean, default true. Costs nothing extra, so leave on unless you are scoring the clip yourself.",
       "bitrate_mode": "'standard' or 'high'. Encode quality only, not model quality. Keep 'standard' for concepting.",
       "end_user_id": "Optional abuse-tracking identifier, no creative effect."
@@ -356,7 +356,7 @@
       "aspect_ratio": "16:9"
     },
     "worked_example": {
-      "user_idea": "a barista making latte art, feels cARCKHÉtic",
+      "user_idea": "a barista making latte art, feels cinematic",
       "optimized_prompt": "[Push in]A barista in a charcoal apron tilts a steel pitcher over a white ceramic cup, pouring a steady white stream that folds into a rosetta on the crema. Warm morning light comes through a shopfront window behind her, catching the steam. [Tilt down]The frame settles on the finished cup as she sets the pitcher down on the bar. Shallow depth of field, 50mm, warm filmic grade, soft grain. Sound: steam wand hiss fading out, ceramic setting on wood, low cafe murmur."
     },
     "sources": [

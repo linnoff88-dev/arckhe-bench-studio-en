@@ -1745,7 +1745,7 @@
           "name": "aspect_ratio",
           "type": "string",
           "title": "Aspect Ratio",
-          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cARCKHÉtic, or auto to let the model decide.",
+          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide.",
           "enum": [
             "auto",
             "21:9",
@@ -1839,7 +1839,7 @@
           "name": "aspect_ratio",
           "type": "string",
           "title": "Aspect Ratio",
-          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cARCKHÉtic, or auto to let the model decide.",
+          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide.",
           "enum": [
             "auto",
             "21:9",
@@ -3285,7 +3285,7 @@
           "name": "aspect_ratio",
           "type": "string",
           "title": "Aspect Ratio",
-          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cARCKHÉtic, or auto to let the model decide.",
+          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide.",
           "enum": [
             "auto",
             "21:9",

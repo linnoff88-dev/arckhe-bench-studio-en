@@ -14,8 +14,8 @@
     "family": "kling",
     "modality": "text-to-video",
     "strengths": [
-      "CARCKHÉtic realism, physical motion plausibility, human body mechanics",
-      "Responds strongly to explicit cARCKHÉtography language (shot size, lens, camera move) as style cues",
+      "Cinematic realism, physical motion plausibility, human body mechanics",
+      "Responds strongly to explicit cinematography language (shot size, lens, camera move) as style cues",
       "Holds a single continuous action over 5-10s without cutting",
       "Commercial/product-ad look: shallow depth of field, studio lighting, glossy surfaces"
     ],
@@ -59,7 +59,7 @@
       "Name exactly ONE primary subject action and ONE primary camera move per generation.",
       "Give the action an endpoint ('...then settles back into place', '...and holds'), which suppresses drift and loop artifacts.",
       "Front-load concrete subject detail (clothing, material, hair, posture) so identity stays stable across the clip.",
-      "Use cARCKHÉtography vocabulary (24mm, f/2.8, anamorphic, backlit) as STYLE cues; the model pattern-matches them, it does not simulate optics.",
+      "Use cinematography vocabulary (24mm, f/2.8, anamorphic, backlit) as STYLE cues; the model pattern-matches them, it does not simulate optics.",
       "Keep lighting descriptors internally consistent (one light story per clip).",
       "For product commercials: describe the product's material and finish explicitly (brushed aluminum, matte-black recycled plastic, condensation on cold glass) plus a surface and a light source; then one slow move (push in, orbit, or rack focus).",
       "For a human presenter holding a product: state the hold ('holds the can at chest height, label facing camera, steady'), and state that the product stays in frame. Presenter delivery reads better as 'speaks to camera' framing than as lip-synced dialogue, since this endpoint returns no audio.",
@@ -69,7 +69,7 @@
       "Do not stack compound camera motion (no '360 orbit while zooming and craning').",
       "Do not request legible logos, brand wordmarks, packaging copy, or UI text in text-to-video; use image-to-video with a real product image instead.",
       "Do not write shot lists or multi-scene scripts for a 5s clip; one shot per generation.",
-      "Do not pad with adjectives that carry no visual (epic, breathtaking, cARCKHÉtic masterpiece).",
+      "Do not pad with adjectives that carry no visual (epic, breathtaking, cinematic masterpiece).",
       "Do not exceed 2500 characters (hard API limit on both prompt and negative_prompt).",
       "Do not raise cfg_scale to force compliance; high values stiffen motion and increase artifacting."
     ],
