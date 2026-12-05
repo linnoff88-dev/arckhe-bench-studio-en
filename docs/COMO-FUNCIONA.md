@@ -64,7 +64,7 @@ a camada nasceu.
 | Kling | 26 | créditos do plano | CLI oficial com OAuth |
 | Agnes AI | 4 | zero | `AGNES_API_KEY` |
 | kie.ai | 4 | créditos | `KIE_API_KEY` |
-| inemaimg | 2 | zero (local, sua GPU) | nenhuma |
+| arckheimg | 2 | zero (local, sua GPU) | nenhuma |
 
 ### Armadilhas medidas, por provedor
 
@@ -87,7 +87,7 @@ defaults e valores aceitos de cada modelo. **Sem retry automático, de propósit
 re-submeter. O CLI **trunca a saída em 65536 bytes** quando o stdout é pipe
 (`who_am_i` tem 187 KB), então toda captura passa por arquivo temporário.
 
-**inemaimg** — responde em base64, não em URL. O adapter grava o PNG e devolve
+**arckheimg** — responde em base64, não em URL. O adapter grava o PNG e devolve
 `local_path`; o espelhamento pula saídas que já são locais, senão o servidor
 baixaria de si mesmo. Faz hot-swap de modelo em memória (~32 GB de VRAM), então
 só um modelo fica registrado. Seed vazia é derivada do prompt, não constante —
@@ -116,7 +116,7 @@ declara**, nunca de uma lista de nomes na interface:
 
 | Classe | Significado | Medido hoje |
 |---|---|---|
-| `free` | custo zero agora | 6 (agnes 4, inemaimg 2) |
+| `free` | custo zero agora | 6 (agnes 4, arckheimg 2) |
 | `credits` | consome crédito de um plano | 26 (kling) |
 | `paid` | cobra em dólar | 24 (fal 21, kie 3) |
 | `unknown` | só dá para saber depois de rodar | 17 (fal 16 por segundo de compute, kie 1) |
@@ -137,7 +137,7 @@ falta de chave ou escolha — e aí não dá para agir.
 
 **Disponibilidade** é fato, calculado, nunca gravado, com cache de 60s. Cada
 adapter responde por si: fal/agnes/kie olham a chave, Kling olha a credencial do
-CLI, inemaimg pergunta ao `/health` do servidor local. Modelo indisponível
+CLI, arckheimg pergunta ao `/health` do servidor local. Modelo indisponível
 aparece cinza com o motivo e como resolver — **não some**.
 
 **Curadoria** é preferência, em `data/catalog-prefs.json`, e guarda **só as

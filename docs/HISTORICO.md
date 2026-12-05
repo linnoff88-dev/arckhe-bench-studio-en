@@ -36,7 +36,7 @@ código falava fal diretamente, em todos os pontos.
 |---|---|
 | `8f95c30` | **Camada PROVIDERS** — um contrato (submit/poll/quote/actual), N backends. Modelo sem `provider` = fal, então as 37 rotas não mudaram no dia zero. |
 | `9177c2d` | **Agnes** (4 modelos, custo zero) — primeiro provedor não-fal |
-| `43c31af` | **inemaimg** (2 modelos, local na GPU) |
+| `43c31af` | **arckheimg** (2 modelos, local na GPU) |
 | `85aeb23` | **kie.ai** (4 modelos, créditos) |
 | `1120d1a`, `7ac3f10` | **Kling** (26 modelos) via CLI oficial com OAuth; catálogo gerado sozinho do `who_am_i` |
 
@@ -218,7 +218,7 @@ variável**. `ReferenceError` no render, React desmonta a árvore, e a página f
 
 Foi o usuário quem reportou. A API estava intacta o tempo todo (`/api/models`:
 200, 73 modelos, 11ms). O mesmo commit deixou pela metade o que prometia: a lista
-fixa `["agnes","inemaimg"]` continuou na interface enquanto o servidor já
+fixa `["agnes","arckheimg"]` continuou na interface enquanto o servidor já
 derivava a classe do adapter.
 
 **Por que passou:** o teste que cobria isso existia e nunca rodou (3.14).
@@ -252,7 +252,7 @@ base64 image data"*.
 Não dava para resolver com um formato único, porque cada provedor aceita uma
 coisa (medido): Agnes aceita base64 (a doc afirma exigir URL pública, e é falso);
 Kling recebe caminho local e faz o upload sozinho; kie e fal só URL pública;
-inemaimg base64 cru. O adapter passou a **declarar** o que aceita.
+arckheimg base64 cru. O adapter passou a **declarar** o que aceita.
 
 ### 4.4 — Miniatura quebrada ao restaurar referência no Redo
 
@@ -274,7 +274,7 @@ durante os quais a tela parecia não ter reagido ao clique.
 
 ### 4.6 — Sufixo de rota indo para a API do provedor
 
-Corrigido em `43c31af` (inemaimg) e `85aeb23` (Agnes).
+Corrigido em `43c31af` (arckheimg) e `85aeb23` (Agnes).
 
 `/edit` e `/i2v` existem no registry só para declarar a lane. Eu mandava o sufixo
 para a API, que respondia `model_not_found`. Na Agnes o defeito ficou **invisível
@@ -306,7 +306,7 @@ serifada. Trocado por um resumo de design de algumas centenas de tokens.
 
 Corrigido em `cabe485`, apontado pelo usuário.
 
-Escrevi na interface que Agnes e inemaimg **são** gratuitos. Não são: grátis não
+Escrevi na interface que Agnes e arckheimg **são** gratuitos. Não são: grátis não
 é propriedade de um provedor, é o que a conta cobra hoje. O free tier do Gemini
 esgotou no meio da própria sessão em que escrevi isso.
 
