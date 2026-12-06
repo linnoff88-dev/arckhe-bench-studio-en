@@ -36,7 +36,7 @@ en lugar de desaparecer en créditos misteriosos.
 
 ## 📖 Guía de uso
 
-Guía completa (página de presentación + paso a paso): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/
+Guía completa (página de presentación + paso a paso): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/
 
 ## Por qué existe
 
@@ -99,10 +99,10 @@ npm install
 ### 2. Agrega las credenciales del servidor
 
 ```bash
-cp https://linnoff88-dev.github.io/arckhe-bench-studio-en/ .env
+cp https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/ .env
 ```
 
-Completa lo que tengas. `https://linnoff88-dev.github.io/arckhe-bench-studio-en/` documenta las 19 variables: qué habilita cada una,
+Completa lo que tengas. `https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/ documenta las 19 variables: qué habilita cada una,
 cómo se factura y dónde crear la clave. Las claves permanecen en el servidor y nunca se envían
 al navegador; `.env` está excluido de Git y se crea con permisos exclusivos para el propietario.
 
@@ -454,7 +454,7 @@ bench-studio-public/
 │   └── macos/               # plantillas opcionales de agente de lanzamiento
 ├── tests/                   # contratos, persistencia, API, a11y y E2E
 ├── docs/                    # recursos multimedia del README público
-├── https://linnoff88-dev.github.io/arckhe-bench-studio-en/             # solo valores de ejemplo
+├── https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/             # solo valores de ejemplo
 └── package.json
 ```
 
@@ -466,7 +466,7 @@ bench-studio-public/
 | [`docs/ACESSO-REMOTO.md`](docs/ACESSO-REMOTO.md) | Acceso remoto y configuración de VPS: por qué la contraseña va antes del puerto, qué modifica `remote.sh`, el orden de endurecimiento y qué sigue expuesto |
 | [`docs/HISTORICO.md`](docs/HISTORICO.md) | Todo lo que se construyó sobre el kit original y cada error encontrado, distinguiendo los que ya existían de los introducidos durante el proceso |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versión por versión |
-| [`https://linnoff88-dev.github.io/arckhe-bench-studio-en/`](https://linnoff88-dev.github.io/arckhe-bench-studio-en/) | Los 19 ajustes, qué habilita cada uno y dónde obtener la clave |
+| [`https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/](https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/) | Los 19 ajustes, qué habilita cada uno y dónde obtener la clave |
 | [`SECURITY.md`](SECURITY.md) | Modelo de amenazas y cómo informar problemas |
 
 ## Comandos útiles

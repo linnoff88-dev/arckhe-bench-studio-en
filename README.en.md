@@ -36,7 +36,7 @@ units instead of disappearing into mystery credits.
 
 ## ðŸ“– User guide
 
-Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/
+Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/
 
 ## Why this exists
 
@@ -99,10 +99,10 @@ npm install
 ### 2. Add server-side credentials
 
 ```bash
-cp https://linnoff88-dev.github.io/arckhe-bench-studio-en/ .env
+cp https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/ .env
 ```
 
-Fill in whatever you have. `https://linnoff88-dev.github.io/arckhe-bench-studio-en/` documents all 19 variables â€” what each
+Fill in whatever you have. `https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/ documents all 19 variables â€” what each
 one unlocks, how it bills, and where to create the key. Keys stay server-side and
 are never sent to the browser; `.env` is gitignored and written with owner-only
 permissions.
@@ -460,7 +460,7 @@ bench-studio-public/
 â”‚   â””â”€â”€ macos/               # optional launch-agent templates
 â”œâ”€â”€ tests/                   # contracts, persistence, API, a11y, and E2E
 â”œâ”€â”€ docs/                    # public README media
-â”œâ”€â”€ https://linnoff88-dev.github.io/arckhe-bench-studio-en/             # placeholders only
+â”œâ”€â”€ https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/             # placeholders only
 â””â”€â”€ package.json
 ```
 
@@ -472,7 +472,7 @@ bench-studio-public/
 | [`docs/ACESSO-REMOTO.md`](docs/ACESSO-REMOTO.md) | Remote access and VPS setup: why the password comes before the port, what `remote.sh` touches, hardening order, and what is still open |
 | [`docs/HISTORICO.md`](docs/HISTORICO.md) | Everything built on top of the original kit, and every bug found â€” separating the ones that were already there from the ones introduced along the way |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version by version |
-| [`https://linnoff88-dev.github.io/arckhe-bench-studio-en/`](https://linnoff88-dev.github.io/arckhe-bench-studio-en/) | All 19 settings, what each unlocks, and where to get the key |
+| [`https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/](https://linnoff88-dev.github.io/arckhe-bench-studio-en/guia/) | All 19 settings, what each unlocks, and where to get the key |
 | [`SECURITY.md`](SECURITY.md) | Threat model and reporting |
 
 ## Useful commands
