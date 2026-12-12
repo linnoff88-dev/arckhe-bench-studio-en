@@ -7,7 +7,7 @@ const CONFIG = {
     subhead: "Describe the brand, audience, and desired feeling. Bench builds the complete site locally, with source you can inspect and edit.",
     titleLabel: "Project name",
     titlePlaceholder: "Amethyst jewellery maison",
-    briefPlaceholder: "A cARCKHÉtic jewellery house built around raw amethyst. The opening should feel like entering a mineral formation, then settle into a precise black-and-violet product catalogueâ€¦",
+    briefPlaceholder: "A cinematic jewellery house built around raw amethyst. The opening should feel like entering a mineral formation, then settle into a precise black-and-violet product catalogueâ€¦",
     button: "Build website",
     templates: [
       ["immersive", "Immersive", "Spatial motion and strong art direction"],

@@ -78,7 +78,7 @@ menos uno de estos:
 | [Kling](https://klingai.com) | 26 | créditos del plan | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | cero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | créditos | `KIE_API_KEY` |
-| [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-bench-studio-en/Éimg) | 2 | cero (tu GPU) | un servidor local en ejecución |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-bench-studio-en/) | 2 | cero (tu GPU) | un servidor local en ejecución |
 
 **Opcional, pero recomendable**
 

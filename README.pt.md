@@ -69,7 +69,7 @@ Bench does **not** own the underlying models. It gives you ownership of the port
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-bench-studio-en/Éimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-bench-studio-en/) | 2 | zero (your GPU) | a running local server |
 
 **Optional, but worth it**
 

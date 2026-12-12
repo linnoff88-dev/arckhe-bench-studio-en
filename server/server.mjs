@@ -936,7 +936,7 @@ const FORMATS = {
   tvspot: {
     label: "TV Spot",
     brief:
-      "CARCKHÉtic commercial framing. Locked-off or slow dolly, filmic color, a single clear hero composition, product centered and lit like a luxury ad. Calm, expensive, confident.",
+      "CINEMAtic commercial framing. Locked-off or slow dolly, filmic color, a single clear hero composition, product centered and lit like a luxury ad. Calm, expensive, confident.",
   },
   product: {
     label: "Product Still",
@@ -956,7 +956,7 @@ const FORMATS = {
 const UGC_FAMILY_RULES = {
   flux: "For an image, make this a candid phone or 2000s digicam creator frame: one person, one product, one readable gesture, natural indoor light, and enough separation for the product to read. Use short positive prose, subject first, and never write negative instructions because FLUX has no negative prompt.",
   gemini: "For an image, write a natural scene description with the creator and product roles explicit. If references are attached, identify each by role and preserve the product or face instead of re-describing it. Keep any new on-image copy short and quote it exactly only when requested.",
-  openai: "For an image, use a plain designer brief: deliverable, creator action, product placement, composition, and lighting. Keep it compact. Avoid dense copy, pixel-exact layout promises, or a long cARCKHÉtic paragraph; GPT Image is better at the visual than precise ad typography.",
+  openai: "For an image, use a plain designer brief: deliverable, creator action, product placement, composition, and lighting. Keep it compact. Avoid dense copy, pixel-exact layout promises, or a long cinematic paragraph; GPT Image is better at the visual than precise ad typography.",
   recraft: "For an image, use a concise controlled description. State the creator, product, composition, and visual style. If a brand layout or headline matters, specify the hierarchy and exact short text directly; keep the rest of the scene simple.",
   seedream: "For an image, describe one candid creator moment with a clear product action and simple social composition. Keep the scene concrete and avoid stacking many props, claims, or text elements.",
   qwen: "For an image, keep an entity → action → scene → style order. Make the creator's gesture and the product's position explicit, but do not turn the prompt into a list of ad buzzwords.",

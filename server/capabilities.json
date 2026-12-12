@@ -1496,9 +1496,9 @@
       "confidence": "schema-supported"
     },
     {
-      "model_id": "ARCKHêimg/flux2-klein",
+      "model_id": "ARCKHÉimg/flux2-klein",
       "label": "FLUX.2 klein (local)",
-      "vendor": "ARCKHê / DGX",
+      "vendor": "ARCKHÉ / DGX",
       "output": "image",
       "lane": "t2i",
       "inputs": [],
@@ -1510,9 +1510,9 @@
       "confidence": "schema-reports-no-media-input"
     },
     {
-      "model_id": "ARCKHêimg/flux2-klein/edit",
+      "model_id": "ARCKHÉimg/flux2-klein/edit",
       "label": "FLUX.2 klein edit (local)",
-      "vendor": "ARCKHê / DGX",
+      "vendor": "ARCKHÉ / DGX",
       "output": "image",
       "lane": "i2i",
       "inputs": [
